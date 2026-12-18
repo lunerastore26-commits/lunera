@@ -435,6 +435,17 @@ footer#contact .footer-bottom,body>footer .footer-bottom{
  footer#contact .footer-bottom,body>footer .footer-bottom{flex-direction:column!important;align-items:flex-start!important;gap:7px!important;margin-top:0!important}
 }
 </style>
+
+<style id="mea-nav-gap-correction-v2">
+/* Remove the unnecessary blank strip below the floating navigation */
+body#top{padding-top:0!important}
+body#top>.hero{margin-top:0!important;height:100svh!important;min-height:560px!important}
+body:not(#top){padding-top:78px!important}
+@media(max-width:760px){
+ body#top>.hero{margin-top:0!important;height:100svh!important;min-height:520px!important}
+ body:not(#top){padding-top:70px!important}
+}
+</style>
 </head>
 <body>
 <header><a class="logo" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a><nav><a href="index.html">Home</a><a href="product.html">Collection</a><a href="cart.html">Bag</a><a href="customer-auth.html" id="profileLink">Profile</a><a href="manage.html" id="manageLink" class="manage-nav" style="display:none">Manage</a>
