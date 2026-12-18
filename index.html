@@ -1276,6 +1276,28 @@ a:focus-visible,button:focus-visible{outline-color:var(--mea-burgundy)}
  }
 }
 </style>
+<style id="mea-collection-single-column-final-v2">
+/* Stack collection category covers vertically: bra, panty, then remaining categories */
+#collection.collection{
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+ align-items:stretch!important;gap:26px!important;
+}
+#collection .section-heading{order:0!important;width:100%!important}
+#collection .editorial-tile,#collection .feature{
+ display:block!important;float:none!important;clear:both!important;
+ flex:0 0 auto!important;width:100%!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;aspect-ratio:4/5!important;
+ margin:0!important;grid-column:auto!important;
+}
+#collection .editorial-tile img,#collection .feature img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;
+}
+@media(max-width:760px){
+ #collection.collection{gap:18px!important}
+ #collection .editorial-tile,#collection .feature{width:100%!important;aspect-ratio:4/5!important}
+}
+</style>
 </head>
 
 
