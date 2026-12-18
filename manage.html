@@ -8,7 +8,7 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#f7f4ef;color:#151212;font-family:"Montserrat",Arial,sans-serif}
+body{background:#ffffff;color:#151212;font-family:"Montserrat",Arial,sans-serif}
 header{background:#151212;color:white;padding:28px 7%;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;text-decoration:none;color:white}
 .logo img{width:52px;height:52px;object-fit:contain;display:block}
@@ -36,7 +36,7 @@ textarea{min-height:100px;resize:vertical}
 .actions{margin-top:25px;display:flex;gap:12px;flex-wrap:wrap}
 button{border:0;padding:15px 25px;cursor:pointer;font:9px 'Montserrat';letter-spacing:2px;text-transform:uppercase}
 button:disabled{opacity:.55;cursor:not-allowed}
-.save{background:#17352b;color:white}
+.save{background:#111111;color:white}
 .reset{background:#151212;color:white}
 .secondary{background:#e8e2da;color:#151212}
 .danger{background:#8b3030;color:white}
@@ -49,10 +49,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .add-box{background:#fff;border:1px solid #e1dbd2;padding:30px;margin-bottom:25px}
 .empty{padding:40px;background:#fff;border:1px solid #e1dbd2;font:11px 'Montserrat';opacity:.6;text-align:center}
 #login{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 15%,#263c32 0%,#151212 55%);z-index:100;display:grid;place-items:center;padding:20px}
-.login-box{background:#f7f4ef;width:min(420px,100%);padding:clamp(28px,6vw,52px);text-align:center;border:1px solid #b49a6b;box-shadow:0 30px 100px #0008}
+.login-box{background:#ffffff;width:min(420px,100%);padding:clamp(28px,6vw,52px);text-align:center;border:1px solid #b49a6b;box-shadow:0 30px 100px #0008}
 .login-box h2{font:400 40px 'Bodoni Moda';margin-bottom:25px}
-.login-box input{margin-bottom:15px}.login-box button{width:100%;background:#17352b;color:white}.login-box button:hover{background:#294b3e}
-.login-box button{width:100%;background:#17352b;color:white}
+.login-box input{margin-bottom:15px}.login-box button{width:100%;background:#111111;color:white}.login-box button:hover{background:#333333}
+.login-box button{width:100%;background:#111111;color:white}
 #error{font:10px 'Montserrat';color:#8b3030;margin-top:12px;display:none}
 .upload-box{border:1px dashed #cfc6ba;background:#faf8f4;padding:22px;text-align:center}
 .upload-box input[type="file"]{display:none}
@@ -60,7 +60,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .file-name{margin-top:12px;font:10px 'Montserrat';opacity:.55;word-break:break-word}
 .upload-preview{display:none;width:100%;height:300px;object-fit:cover;margin-top:18px;border:1px solid #e1dbd2}
 .upload-status{margin-top:14px;font:10px/1.5 'Montserrat';letter-spacing:1px;min-height:15px}
-.upload-status.success{color:#17352b}
+.upload-status.success{color:#111111}
 .upload-status.error{color:#8b3030}
 .upload-status.loading{color:#151212}
 .small-upload{margin-bottom:25px}
@@ -132,7 +132,7 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 .gallery-preview figure img{grid-column:1 / -1;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:contain;object-position:center;display:block}
 .gallery-preview figure button{display:block;width:100%;min-width:0;padding:10px 2px;font-size:8px;line-height:1.35;letter-spacing:1px;white-space:normal;overflow-wrap:anywhere}
 .image-editor-modal{position:fixed;inset:0;z-index:9999;background:#151212ee;display:none;place-items:center;padding:12px}
-.image-editor-panel{width:min(900px,100%);max-height:94vh;overflow:auto;background:#f7f4ef;padding:clamp(16px,3vw,30px);border:1px solid #b49a6b}
+.image-editor-panel{width:min(900px,100%);max-height:94vh;overflow:auto;background:#ffffff;padding:clamp(16px,3vw,30px);border:1px solid #b49a6b}
 .image-editor-title{font:400 30px 'Bodoni Moda';margin-bottom:8px}
 .image-editor-help{font:11px/1.6 'Montserrat';color:#6d665d;margin-bottom:16px}
 .image-editor-stage{height:min(62vh,650px);min-height:260px;background:#e8e0d4;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -206,7 +206,16 @@ html{font-synthesis:none}
 }
 @media(max-width:560px){.logo .mea-wordmark{font-size:1em!important}.logo .mea-submark{font-size:7px!important}}
 </style>
-<style id="mea-fullbleed-nav-v2">body{padding-top:70px!important}header{position:fixed!important;inset:0 0 auto 0!important;left:0!important;right:0!important;top:0!important;width:100%!important;max-width:none!important;height:70px!important;min-height:70px!important;margin:0!important;padding:0 clamp(18px,3.4vw,52px)!important;transform:none!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.18)!important;border-radius:0!important;background:#080808!important;color:#fff!important;z-index:9999!important;transition:background-color .55s ease,color .55s ease,box-shadow .55s ease!important}header a,header button{color:#fff!important}header.mea-nav-scrolled{background:#fff!important;color:#080808!important;box-shadow:0 5px 24px rgba(0,0,0,.09)!important}header.mea-nav-scrolled a,header.mea-nav-scrolled button{color:#080808!important}@media(max-width:850px){body{padding-top:64px!important}header{height:64px!important;min-height:64px!important;padding:0 16px!important}}@media(prefers-reduced-motion:reduce){header{transition:none!important}}</style><script id="mea-fullbleed-nav-script-v2">(()=>{const h=document.querySelector("body>header");if(!h)return;const u=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>64);u();window.addEventListener("scroll",u,{passive:true})})();</script></head>
+<style id="mea-fullbleed-nav-v2">body{padding-top:70px!important}header{position:fixed!important;inset:0 0 auto 0!important;left:0!important;right:0!important;top:0!important;width:100%!important;max-width:none!important;height:70px!important;min-height:70px!important;margin:0!important;padding:0 clamp(18px,3.4vw,52px)!important;transform:none!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.18)!important;border-radius:0!important;background:#080808!important;color:#fff!important;z-index:9999!important;transition:background-color .55s ease,color .55s ease,box-shadow .55s ease!important}header a,header button{color:#fff!important}header.mea-nav-scrolled{background:#fff!important;color:#080808!important;box-shadow:0 5px 24px rgba(0,0,0,.09)!important}header.mea-nav-scrolled a,header.mea-nav-scrolled button{color:#080808!important}@media(max-width:850px){body{padding-top:64px!important}header{height:64px!important;min-height:64px!important;padding:0 16px!important}}@media(prefers-reduced-motion:reduce){header{transition:none!important}}</style><script id="mea-fullbleed-nav-script-v2">(()=>{const h=document.querySelector("body>header");if(!h)return;const u=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>64);u();window.addEventListener("scroll",u,{passive:true})})();</script>
+<style id="mea-monochrome-editorial-theme">
+/* Monochrome Editorial Luxury — no green accents */
+:root{--mea-paper:#fff;--mea-porcelain:#f3f3f1;--mea-ink:#111;--mea-silver:#b8b8b5}
+html,body{background-color:var(--mea-paper)}
+button,.button,.btn,.add-btn,.card-btn,.save,.filter-btn.active,.size-btn.active{background-color:var(--mea-ink);border-color:var(--mea-ink);color:#fff}
+button:hover,.button:hover,.btn:hover,.add-btn:hover,.card-btn:hover,.save:hover{background-color:#333;border-color:#333;color:#fff}
+a:focus-visible,button:focus-visible{outline-color:var(--mea-ink)}
+</style>
+</head>
 
 <body>
 
@@ -218,7 +227,7 @@ html{font-synthesis:none}
 <input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email" value="lunerastore26@gmail.com">
 <input id="password" type="password" autocomplete="current-password" placeholder="Management password">
 <button onclick="login()">ENTER MANAGEMENT</button>
-<button type="button" style="margin-top:10px;background:transparent;color:#17352b;border:1px solid #17352b" onclick="resetAdminPassword()">EMAIL ME A PASSWORD RESET LINK</button>
+<button type="button" style="margin-top:10px;background:transparent;color:#111111;border:1px solid #111111" onclick="resetAdminPassword()">EMAIL ME A PASSWORD RESET LINK</button>
 <div id="error">Unable to sign in. Check your credentials.</div>
 </div>
 </div>
@@ -429,7 +438,7 @@ function makeFitImage(file,aspectRatio=4/5){
   const url=URL.createObjectURL(file),img=new Image();
   img.onload=()=>{
    const width=1000,height=Math.round(width/aspectRatio),canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
-   const ctx=canvas.getContext("2d");ctx.fillStyle="#f7f4ef";ctx.fillRect(0,0,width,height);
+   const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);
    const scale=Math.min(width/img.naturalWidth,height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
    ctx.drawImage(img,(width-w)/2,(height-h)/2,w,h);URL.revokeObjectURL(url);
    canvas.toBlob(blob=>blob?resolve(new File([blob],(file.name||"lunera").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg",lastModified:Date.now()})):reject(Error("Could not prepare image.")),"image/jpeg",.92);
@@ -477,7 +486,7 @@ async function finishImageEdit(mode){
  try{
   if(mode==="fit")result=await makeFitImage(currentEditFile,currentEditAspectRatio);
   if(mode==="crop"){
-   const cropOptions={fillColor:"#f7f4ef",imageSmoothingEnabled:true,imageSmoothingQuality:"high",maxWidth:4000,maxHeight:4000};
+   const cropOptions={fillColor:"#ffffff",imageSmoothingEnabled:true,imageSmoothingQuality:"high",maxWidth:4000,maxHeight:4000};
    if(!Number.isNaN(currentEditAspectRatio)){cropOptions.width=1000;cropOptions.height=Math.round(1000/currentEditAspectRatio);}
    const canvas=cropperInstance.getCroppedCanvas(cropOptions);
    if(!canvas)throw Error("Could not crop this image. Please adjust the crop area and try again.");
@@ -1022,7 +1031,7 @@ function removeNewSelectedImage(index){
 function renderExistingNewImagePreviews(i){
  const preview=document.getElementById("existing-gallery-"+i);if(!preview)return;
  preview.querySelectorAll('[data-new-selected-image="true"]').forEach(el=>el.remove());
- (selectedExistingFiles[i]||[]).forEach((file,j)=>{const fig=document.createElement("figure"),img=document.createElement("img"),cut=document.createElement("button"),tag=document.createElement("span");fig.dataset.newSelectedImage="true";img.src=URL.createObjectURL(file);img.alt="New product photo "+(j+1);tag.textContent="NEW PHOTO";tag.style.cssText="display:block;font-size:9px;letter-spacing:1px;padding:5px 2px;color:#17352b;font-weight:600";cut.type="button";cut.className="image-cut";cut.title="Remove this photo";cut.setAttribute("aria-label","Remove new product photo "+(j+1));cut.textContent="×";cut.onclick=()=>removeExistingSelectedImage(i,j);fig.appendChild(img);fig.appendChild(tag);fig.appendChild(cut);preview.appendChild(fig);});
+ (selectedExistingFiles[i]||[]).forEach((file,j)=>{const fig=document.createElement("figure"),img=document.createElement("img"),cut=document.createElement("button"),tag=document.createElement("span");fig.dataset.newSelectedImage="true";img.src=URL.createObjectURL(file);img.alt="New product photo "+(j+1);tag.textContent="NEW PHOTO";tag.style.cssText="display:block;font-size:9px;letter-spacing:1px;padding:5px 2px;color:#111111;font-weight:600";cut.type="button";cut.className="image-cut";cut.title="Remove this photo";cut.setAttribute("aria-label","Remove new product photo "+(j+1));cut.textContent="×";cut.onclick=()=>removeExistingSelectedImage(i,j);fig.appendChild(img);fig.appendChild(tag);fig.appendChild(cut);preview.appendChild(fig);});
 }
 function removeExistingSelectedImage(i,j){
  if(!selectedExistingFiles[i])return;selectedExistingFiles[i].splice(j,1);renderExistingNewImagePreviews(i);
@@ -1097,7 +1106,7 @@ function render(){
  container.innerHTML=visible.map(({p,index})=>{const i=index;
   const imgs=Array.isArray(p.images)&&p.images.length?p.images:[p.image].filter(Boolean);
   const galleryItems=[...imgs.map(url=>({url,label:"PRODUCT PHOTO"})),...(Array.isArray(p.colorVariants)?p.colorVariants.filter(v=>v&&v.image).map(v=>({url:v.image,label:String(v.name||"COLOUR")+" COLOUR"})):[])].filter((item,index,list)=>item.url&&list.findIndex(other=>other.url===item.url)===index);
-  const thumbs=galleryItems.map((item,j)=>'<figure data-existing-image-url="'+escapeAttr(item.url)+'"><img src="'+escapeAttr(item.url)+'" alt="'+escapeAttr(p.name)+' '+escapeAttr(item.label)+' photo"><span style="display:block;font-size:9px;letter-spacing:.8px;padding:5px 2px;color:#17352b;font-weight:600">'+escapeHTML(item.label)+'</span><button type="button" class="image-cut" title="Remove this photo" aria-label="Remove '+escapeAttr(p.name)+' photo '+(j+1)+'" onclick="removeProductImage('+i+',this)">×</button><button type="button" onclick="setProductMainImage('+i+',this)">MAKE MAIN</button></figure>').join("");
+  const thumbs=galleryItems.map((item,j)=>'<figure data-existing-image-url="'+escapeAttr(item.url)+'"><img src="'+escapeAttr(item.url)+'" alt="'+escapeAttr(p.name)+' '+escapeAttr(item.label)+' photo"><span style="display:block;font-size:9px;letter-spacing:.8px;padding:5px 2px;color:#111111;font-weight:600">'+escapeHTML(item.label)+'</span><button type="button" class="image-cut" title="Remove this photo" aria-label="Remove '+escapeAttr(p.name)+' photo '+(j+1)+'" onclick="removeProductImage('+i+',this)">×</button><button type="button" onclick="setProductMainImage('+i+',this)">MAKE MAIN</button></figure>').join("");
   const categoryOptions=categories.map(c=>'<option value="'+escapeAttr(c)+'" '+(c===p.category?"selected":"")+'>'+escapeHTML(c)+'</option>').join("");
   return '<div class="product-card"><div class="product-number">PRODUCT '+String(i+1).padStart(2,"0")+' · '+galleryItems.length+' PHOTO(S) INCLUDING COLOURS</div>'+
    '<div class="gallery-preview" id="existing-gallery-'+i+'">'+thumbs+'</div>'+
@@ -1172,7 +1181,7 @@ function renderExistingColorSelectedPreviews(i){
  const gallery=document.getElementById("existing-gallery-"+i);if(!gallery)return;
  gallery.querySelectorAll("[data-new-selected-colour=true]").forEach(node=>node.remove());
  const pending=selectedExistingColorFiles[i]||{};
- Object.entries(pending).forEach(([name,file])=>{if(!file)return;const figure=document.createElement("figure"),img=document.createElement("img"),tag=document.createElement("span"),remove=document.createElement("button");figure.dataset.newSelectedColour="true";img.src=URL.createObjectURL(file);img.alt=name+" colour photo";tag.textContent=name.toUpperCase()+" · NEW COLOUR PHOTO";tag.style.cssText="display:block;font-size:9px;letter-spacing:.8px;padding:5px 2px;color:#17352b;font-weight:600";remove.type="button";remove.className="image-cut";remove.textContent="×";remove.title="Remove selected "+name+" photo";remove.onclick=()=>{delete selectedExistingColorFiles[i][name];renderExistingColorSelectedPreviews(i);renderExistingColorUploadFields(i);};figure.appendChild(img);figure.appendChild(tag);figure.appendChild(remove);gallery.appendChild(figure);});
+ Object.entries(pending).forEach(([name,file])=>{if(!file)return;const figure=document.createElement("figure"),img=document.createElement("img"),tag=document.createElement("span"),remove=document.createElement("button");figure.dataset.newSelectedColour="true";img.src=URL.createObjectURL(file);img.alt=name+" colour photo";tag.textContent=name.toUpperCase()+" · NEW COLOUR PHOTO";tag.style.cssText="display:block;font-size:9px;letter-spacing:.8px;padding:5px 2px;color:#111111;font-weight:600";remove.type="button";remove.className="image-cut";remove.textContent="×";remove.title="Remove selected "+name+" photo";remove.onclick=()=>{delete selectedExistingColorFiles[i][name];renderExistingColorSelectedPreviews(i);renderExistingColorUploadFields(i);};figure.appendChild(img);figure.appendChild(tag);figure.appendChild(remove);gallery.appendChild(figure);});
 }
 async function handleExistingColorImageSelect(i,index,event){
  const name=getColourNames(document.getElementById("colors-"+i).value)[index],file=event.target.files&&event.target.files[0];if(!name||!file)return;
