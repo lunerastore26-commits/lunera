@@ -2196,6 +2196,49 @@ header.mea-editorial-header #manageLink,header.mea-editorial-header #customerVie
 .mea-elevated-bottom a{border-color:#800020!important}
 .mea-elevated-bottom a:hover{color:#b76e79!important}
 </style>
+
+<style id="mea-nav-elevated-black-v1">
+header.mea-editorial-header.mea-elevated-tone,
+header.mea-editorial-header.mea-elevated-tone.mea-nav-scrolled{
+  background:rgba(255,255,255,.94)!important;
+  border-color:rgba(0,0,0,.12)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.08)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+}
+header.mea-editorial-header.mea-elevated-tone,
+header.mea-editorial-header.mea-elevated-tone *,
+header.mea-editorial-header.mea-elevated-tone .logo,
+header.mea-editorial-header.mea-elevated-tone .logo *,
+header.mea-editorial-header.mea-elevated-tone .mea-nav-left>a,
+header.mea-editorial-header.mea-elevated-tone .mea-nav-left .collection-menu>button,
+header.mea-editorial-header.mea-elevated-tone .mea-nav-right .mea-icon-link,
+header.mea-editorial-header.mea-elevated-tone .mea-nav-right .mea-icon-link svg{
+  color:#000!important;
+  stroke:#000!important;
+}
+header.mea-editorial-header.mea-elevated-tone .mea-nav-right .bag-count{
+  background:#800020!important;color:#fff!important;
+}
+</style>
+<script id="mea-nav-elevated-tone-script">
+(()=>{
+ const header=document.querySelector('header.mea-editorial-header');
+ const section=document.querySelector('#meaElevated');
+ if(!header||!section)return;
+ let ticking=false;
+ const update=()=>{
+   const r=section.getBoundingClientRect();
+   const edge=header.getBoundingClientRect().bottom;
+   header.classList.toggle('mea-elevated-tone',r.top<=edge&&r.bottom>edge);
+   ticking=false;
+ };
+ const requestUpdate=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+ update();
+ window.addEventListener('scroll',requestUpdate,{passive:true});
+ window.addEventListener('resize',requestUpdate,{passive:true});
+})();
+</script>
 </body>
 </html>
 
