@@ -5,7 +5,7 @@
 <title>LUNÉRA — Checkout</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#f7f4ef;color:#151212;font-family:Montserrat,sans-serif}header{background:#151212;padding:25px 8%;display:flex;justify-content:space-between;align-items:center}.logo{color:white;text-decoration:none;font:500 29px 'Bodoni Moda',serif;letter-spacing:2px}.back{color:white;text-decoration:none;font-size:9px;letter-spacing:2px}.container{width:84%;max-width:1100px;margin:60px auto 90px}h1{font:400 60px 'Bodoni Moda',serif;margin-bottom:40px}h2{font:400 30px 'Cormorant Garamond',serif;margin-bottom:22px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:55px}.form-box,.order-box{background:white;padding:30px}input,textarea{width:100%;padding:15px;margin-bottom:14px;border:1px solid #ddd;font:11px Montserrat,sans-serif}textarea{height:100px}button{width:100%;padding:18px;background:#17352b;color:white;border:0;font:500 10px Montserrat,sans-serif;letter-spacing:2px;cursor:pointer}button:disabled{opacity:.6}.order{border-top:1px solid #151212}.order-row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;font-size:10px;line-height:1.6}.total{border-top:1px solid #ddd;margin-top:8px;padding-top:20px}.note{font-size:10px;line-height:1.8;opacity:.7;margin-top:18px}.error{display:none;color:#8a1c1c;font-size:11px;line-height:1.7;margin:12px 0}.success{display:none;text-align:center;padding:80px 15px}.success h2{font:400 46px 'Bodoni Moda',serif}.success p{font-size:11px;line-height:1.9;margin:18px 0}a.return{display:inline-block;background:#17352b;color:white;padding:16px 25px;text-decoration:none;font-size:10px;letter-spacing:2px}.payment-options{display:grid;gap:12px;margin:8px 0 18px}.payment-option{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid #ddd;cursor:pointer}.payment-option input{width:auto;margin:2px 0 0}.payment-option strong{display:block;font-size:11px;margin-bottom:6px}.payment-option small{display:block;font-size:10px;line-height:1.7;opacity:.75}#emailStatusNote{margin-top:15px;font-size:12px}@media(max-width:850px){.container{width:90%;margin-top:40px}h1{font-size:46px}.grid{grid-template-columns:1fr;gap:35px}}@media(max-width:500px){header{padding:20px 6%}.container{width:90%}h1{font-size:40px}.form-box,.order-box{padding:20px}}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#ffffff;color:#151212;font-family:Montserrat,sans-serif}header{background:#151212;padding:25px 8%;display:flex;justify-content:space-between;align-items:center}.logo{color:white;text-decoration:none;font:500 29px 'Bodoni Moda',serif;letter-spacing:2px}.back{color:white;text-decoration:none;font-size:9px;letter-spacing:2px}.container{width:84%;max-width:1100px;margin:60px auto 90px}h1{font:400 60px 'Bodoni Moda',serif;margin-bottom:40px}h2{font:400 30px 'Cormorant Garamond',serif;margin-bottom:22px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:55px}.form-box,.order-box{background:white;padding:30px}input,textarea{width:100%;padding:15px;margin-bottom:14px;border:1px solid #ddd;font:11px Montserrat,sans-serif}textarea{height:100px}button{width:100%;padding:18px;background:#111111;color:white;border:0;font:500 10px Montserrat,sans-serif;letter-spacing:2px;cursor:pointer}button:disabled{opacity:.6}.order{border-top:1px solid #151212}.order-row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;font-size:10px;line-height:1.6}.total{border-top:1px solid #ddd;margin-top:8px;padding-top:20px}.note{font-size:10px;line-height:1.8;opacity:.7;margin-top:18px}.error{display:none;color:#8a1c1c;font-size:11px;line-height:1.7;margin:12px 0}.success{display:none;text-align:center;padding:80px 15px}.success h2{font:400 46px 'Bodoni Moda',serif}.success p{font-size:11px;line-height:1.9;margin:18px 0}a.return{display:inline-block;background:#111111;color:white;padding:16px 25px;text-decoration:none;font-size:10px;letter-spacing:2px}.payment-options{display:grid;gap:12px;margin:8px 0 18px}.payment-option{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid #ddd;cursor:pointer}.payment-option input{width:auto;margin:2px 0 0}.payment-option strong{display:block;font-size:11px;margin-bottom:6px}.payment-option small{display:block;font-size:10px;line-height:1.7;opacity:.75}#emailStatusNote{margin-top:15px;font-size:12px}@media(max-width:850px){.container{width:90%;margin-top:40px}h1{font-size:46px}.grid{grid-template-columns:1fr;gap:35px}}@media(max-width:500px){header{padding:20px 6%}.container{width:90%}h1{font-size:40px}.form-box,.order-box{padding:20px}}
 
 /* LUNÉRA cross-device mobile layout repair */
 @media (max-width: 760px) {
@@ -96,16 +96,16 @@ header{
 header .logo,header .brand,header .back,header>a{color:#151212!important}
 header nav a,header nav button,header nav span{color:#151212!important}
 header .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
-header .bag-count{background:#17352b!important;color:#fff!important}
+header .bag-count{background:#111111!important;color:#fff!important}
 header.mea-nav-scrolled{
-  top:8px!important;background:rgba(21,18,18,.97)!important;color:#f7f4ef!important;
+  top:8px!important;background:rgba(21,18,18,.97)!important;color:#ffffff!important;
   border-color:rgba(247,244,239,.16)!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
 }
 header.mea-nav-scrolled .logo,header.mea-nav-scrolled .brand,header.mea-nav-scrolled .back,
 header.mea-nav-scrolled>a,header.mea-nav-scrolled nav a,header.mea-nav-scrolled nav button,
-header.mea-nav-scrolled nav span{color:#f7f4ef!important}
-header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#f7f4ef!important}
-header.mea-nav-scrolled .bag-count{background:#f7f4ef!important;color:#151212!important}
+header.mea-nav-scrolled nav span{color:#ffffff!important}
+header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#ffffff!important}
+header.mea-nav-scrolled .bag-count{background:#ffffff!important;color:#151212!important}
 body#top header{background:rgba(21,18,18,.20)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important}
 body#top header .logo,body#top header nav a,body#top header nav button,body#top header nav span{color:#fff!important}
 body#top header .bag{border-color:rgba(255,255,255,.75)!important;color:#fff!important}
@@ -202,6 +202,15 @@ header nav a,header nav button{font-size:10px!important;letter-spacing:1.4px!imp
 @media(prefers-reduced-motion:reduce){header{transition:none!important}}
 </style>
 <script id="mea-fullbleed-nav-script-v2">(()=>{const h=document.querySelector("body>header");if(!h)return;const update=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>64);update();window.addEventListener("scroll",update,{passive:true});})();</script>
+
+<style id="mea-monochrome-editorial-theme">
+/* Monochrome Editorial Luxury — no green accents */
+:root{--mea-paper:#fff;--mea-porcelain:#f3f3f1;--mea-ink:#111;--mea-silver:#b8b8b5}
+html,body{background-color:var(--mea-paper)}
+button,.button,.btn,.add-btn,.card-btn,.save,.filter-btn.active,.size-btn.active{background-color:var(--mea-ink);border-color:var(--mea-ink);color:#fff}
+button:hover,.button:hover,.btn:hover,.add-btn:hover,.card-btn:hover,.save:hover{background-color:#333;border-color:#333;color:#fff}
+a:focus-visible,button:focus-visible{outline-color:var(--mea-ink)}
+</style>
 </head>
 <body>
 <header><a href="index.html" class="logo" aria-label="MEA by Moshim home"><span class="mea-wordmark">MÉA</span><small class="mea-submark">BY MOSHIM</small></a><a href="cart.html" class="back">BACK TO BAG</a></header>
