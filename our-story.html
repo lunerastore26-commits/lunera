@@ -160,6 +160,60 @@ footer, footer .footer-bottom {
 .footer-brand .mea-wordmark{font-size:1em!important}.footer-brand .mea-submark{font-size:8px!important}
 @media(max-width:560px){.logo .mea-submark{font-size:7px!important;letter-spacing:.18em!important}}
 </style>
+
+<style id="mea-floating-navigation-v1">
+/* MEA floating navigation: consistent across storefront pages */
+body:not(#top){padding-top:104px}
+header{
+  position:fixed!important;top:12px!important;left:50%!important;right:auto!important;
+  width:calc(100% - 36px)!important;max-width:1440px!important;min-height:64px!important;height:auto!important;
+  margin:0!important;padding:13px clamp(18px,4vw,54px)!important;
+  transform:translateX(-50%)!important;z-index:1000!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;border:1px solid rgba(21,18,18,.10)!important;border-radius:2px!important;
+  background:rgba(247,244,239,.96)!important;color:#151212!important;
+  box-shadow:0 8px 28px rgba(21,18,18,.10)!important;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:background .35s ease,color .35s ease,box-shadow .35s ease,top .35s ease,border-color .35s ease!important;
+}
+header .logo,header .brand,header .back,header>a{color:#151212!important}
+header nav a,header nav button,header nav span{color:#151212!important}
+header .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
+header .bag-count{background:#17352b!important;color:#fff!important}
+header.mea-nav-scrolled{
+  top:8px!important;background:rgba(21,18,18,.97)!important;color:#f7f4ef!important;
+  border-color:rgba(247,244,239,.16)!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
+}
+header.mea-nav-scrolled .logo,header.mea-nav-scrolled .brand,header.mea-nav-scrolled .back,
+header.mea-nav-scrolled>a,header.mea-nav-scrolled nav a,header.mea-nav-scrolled nav button,
+header.mea-nav-scrolled nav span{color:#f7f4ef!important}
+header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#f7f4ef!important}
+header.mea-nav-scrolled .bag-count{background:#f7f4ef!important;color:#151212!important}
+body#top header{background:rgba(21,18,18,.20)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important}
+body#top header .logo,body#top header nav a,body#top header nav button,body#top header nav span{color:#fff!important}
+body#top header .bag{border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+body#top header.mea-nav-scrolled{background:rgba(247,244,239,.97)!important;color:#151212!important;border-color:rgba(21,18,18,.10)!important;box-shadow:0 8px 28px rgba(21,18,18,.10)!important}
+body#top header.mea-nav-scrolled .logo,body#top header.mea-nav-scrolled nav a,
+body#top header.mea-nav-scrolled nav button,body#top header.mea-nav-scrolled nav span{color:#151212!important}
+body#top header.mea-nav-scrolled .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
+header nav{align-items:center!important;gap:clamp(12px,2vw,30px)!important}
+header nav a,header nav button{transition:color .3s ease,opacity .25s ease!important}
+header .collection-dropdown{z-index:1002}
+@media(max-width:850px){
+ body:not(#top){padding-top:112px}
+ header{top:8px!important;width:calc(100% - 20px)!important;padding:12px 15px!important;gap:12px!important;border-radius:2px!important}
+ header nav{gap:12px!important;flex-wrap:wrap!important;justify-content:flex-end!important}
+ header nav a,header nav button{font-size:9px!important;letter-spacing:1px!important}
+ body#top header{padding:12px 15px!important}
+ body#top header nav>a:not(.bag){display:none!important}
+}
+@media(max-width:520px){
+ header{min-height:58px!important}
+ header .logo,header .brand{font-size:23px!important}
+ header nav{gap:9px!important}
+}
+@media(prefers-reduced-motion:reduce){header{transition:none!important}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a><nav><a href="index.html">Home</a><a href="product.html">Collection</a><a href="cart.html">Bag</a><a href="customer-auth.html" id="profileLink">Profile</a><a href="manage.html" id="manageLink" class="manage-nav" style="display:none">Manage</a>
@@ -182,4 +236,12 @@ window.addEventListener("lunera:catalogue-updated",function(){renderStory();cons
 window.addEventListener("lunera:catalogue-updated",renderStory);
 if(window.LuneraCloud&&window.LuneraCloud.refreshCatalogue){window.LuneraCloud.refreshCatalogue().then(data=>{if(data&&data.luneraStory){localStorage.setItem("luneraStory",JSON.stringify(data.luneraStory));renderStory()}}).catch(e=>console.warn("Story sync:",e))}
 </script>
+
+<script id="mea-floating-navigation-script">
+(()=>{const h=document.querySelector("body > header");if(!h)return;
+ const update=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>48);
+ update();window.addEventListener("scroll",update,{passive:true});
+})();
+</script>
+
 </body></html>
