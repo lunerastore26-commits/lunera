@@ -449,6 +449,7 @@ body:not(#top){padding-top:78px!important}
 </head>
 <body>
 <header><a class="logo" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a><nav><a href="index.html">Home</a><a href="product.html">Collection</a><a href="cart.html">Bag</a><a href="customer-auth.html" id="profileLink">Profile</a><a href="manage.html" id="manageLink" class="manage-nav" style="display:none">Manage</a>
+<button type="button" id="customerViewToggle" class="customer-view-toggle mea-admin-action" style="display:none" aria-pressed="false">View as Customer</button>
 </nav></header>
 <section class="story-hero"><div class="eyebrow" id="storyEyebrow">THE PEOPLE BEHIND MEA</div><h1 id="storyTitle">Built on experience. Driven by a new vision.</h1><p class="lead" id="storyIntro">MEA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.</p></section>
 <main class="story-main"><div class="founders">
@@ -512,8 +513,8 @@ if(window.LuneraCloud&&window.LuneraCloud.refreshCatalogue){window.LuneraCloud.r
  if(bag)right.append(bag);
  const manage=nav.querySelector('#manageLink');const toggle=nav.querySelector('#customerViewToggle');
  nav.replaceChildren(left,right);
- if(manage)nav.append(manage);
- if(toggle)nav.append(toggle);
+ if(manage){manage.classList.add('mea-admin-action');right.append(manage);}
+ if(toggle){toggle.classList.add('mea-admin-action');right.append(toggle);}
  header.classList.add('mea-editorial-header');
  header.insertBefore(logo,nav);
 })();
@@ -540,4 +541,62 @@ header.mea-editorial-header>.logo .mea-submark{font-size:6px!important;letter-sp
 }
 @media(max-width:380px){.mea-nav-left,.mea-nav-right{gap:9px!important}.mea-nav-left>a,.mea-nav-left .collection-menu>button{font-size:6.5px!important;letter-spacing:.7px!important}}
 </style>
+
+<style id="mea-side-bag-drawer-style-v1">
+.mea-bag-overlay{position:fixed;inset:0;background:rgba(10,8,8,.48);z-index:1998;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility .32s ease}
+.mea-bag-overlay.is-open{opacity:1;visibility:visible}
+.mea-bag-drawer{position:fixed;z-index:1999;top:0;left:0;width:min(470px,92vw);height:100dvh;background:#080707;color:#f4f0e9;transform:translateX(-105%);transition:transform .48s cubic-bezier(.22,.75,.2,1);display:flex;flex-direction:column;box-shadow:20px 0 70px rgba(0,0,0,.24);padding:clamp(22px,4vw,38px);box-sizing:border-box}
+.mea-bag-drawer.is-open{transform:translateX(0)}
+.mea-bag-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.18)}
+.mea-bag-kicker{font:9px Montserrat,Arial,sans-serif;letter-spacing:.2em;color:#bca8a7;text-transform:uppercase}
+.mea-bag-title{font:400 34px 'Bodoni Moda',Georgia,serif;margin:8px 0 0}
+.mea-bag-close{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
+.mea-bag-items{flex:1;overflow:auto;padding:20px 2px}
+.mea-bag-item{display:grid;grid-template-columns:94px 1fr;gap:16px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.mea-bag-item img{width:94px;height:120px;object-fit:cover;background:#242020}
+.mea-bag-item-name{font:400 19px 'Bodoni Moda',Georgia,serif;line-height:1.2;margin:3px 0 7px}
+.mea-bag-meta{font:9px/1.8 Montserrat,Arial,sans-serif;letter-spacing:.08em;color:#bdb4af;text-transform:uppercase}
+.mea-bag-price{font:12px Montserrat,Arial,sans-serif;margin-top:10px}
+.mea-bag-controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.mea-bag-controls button{width:27px;height:27px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer}
+.mea-bag-remove{margin-left:auto!important;width:auto!important;border:0!important;text-decoration:underline;font:9px Montserrat,Arial,sans-serif;letter-spacing:.1em}
+.mea-bag-empty{margin:auto 0;text-align:center;color:#c8bfba;font:13px/1.8 Montserrat,Arial,sans-serif}
+.mea-bag-foot{border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
+.mea-bag-subtotal{display:flex;justify-content:space-between;align-items:center;font:11px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.mea-bag-checkout{display:flex;justify-content:center;align-items:center;width:100%;min-height:52px;background:#f2eee7;color:#141111;text-decoration:none;font:10px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.mea-bag-continue{display:block;text-align:center;margin:15px auto 0;color:#d2c5c1;font:9px Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+body.mea-bag-open{overflow:hidden}
+.mea-nav-right .mea-admin-action{display:none;align-items:center;justify-content:center;min-height:30px;padding:0 11px;border:1px solid rgba(113,57,67,.38);background:transparent;color:#713943;text-decoration:none;font:8px Montserrat,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.mea-nav-right .mea-admin-action[style*="inline-block"],.mea-nav-right .mea-admin-action[style*="inline-flex"]{display:inline-flex!important}
+header.mea-editorial-header #manageLink,header.mea-editorial-header #customerViewToggle{position:static!important;top:auto!important;right:auto!important}
+@media(max-width:700px){.mea-nav-right .mea-admin-action{font-size:7px;padding:0 7px;min-height:27px}.mea-bag-drawer{width:min(430px,94vw)}}
+@media(prefers-reduced-motion:reduce){.mea-bag-drawer,.mea-bag-overlay{transition:none!important}}
+</style>
+<div class="mea-bag-overlay" id="meaBagOverlay" aria-hidden="true"></div>
+<aside class="mea-bag-drawer" id="meaBagDrawer" role="dialog" aria-modal="true" aria-label="Your shopping bag" aria-hidden="true">
+ <div class="mea-bag-head"><div><div class="mea-bag-kicker">MEA · Your selection</div><h2 class="mea-bag-title">Your Bag <span id="meaBagDrawerCount">0</span></h2></div><button class="mea-bag-close" id="meaBagClose" aria-label="Close bag">×</button></div>
+ <div class="mea-bag-items" id="meaBagDrawerItems"></div>
+ <div class="mea-bag-foot"><div class="mea-bag-subtotal"><span>Subtotal</span><strong id="meaBagDrawerSubtotal">₹0</strong></div><a class="mea-bag-checkout" href="checkout.html">Proceed to Checkout</a><a class="mea-bag-continue" href="product.html">Continue Shopping</a></div>
+</aside>
+<script id="mea-side-bag-drawer-script-v1">
+(()=>{const drawer=document.getElementById('meaBagDrawer'),overlay=document.getElementById('meaBagOverlay'),itemsEl=document.getElementById('meaBagDrawerItems');if(!drawer||!overlay||!itemsEl)return;
+ const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=()=>{try{const a=JSON.parse(localStorage.getItem('luneraCart')||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}};
+ const write=a=>{localStorage.setItem('luneraCart',JSON.stringify(a));document.dispatchEvent(new CustomEvent('mea:bag-updated'));const count=a.reduce((s,x)=>s+(Number(x.quantity)||0),0);document.querySelectorAll('#bagCount').forEach(e=>e.textContent=count);};
+ const close=()=>{drawer.classList.remove('is-open');overlay.classList.remove('is-open');document.body.classList.remove('mea-bag-open');drawer.setAttribute('aria-hidden','true');overlay.setAttribute('aria-hidden','true')};
+ const render=()=>{const cart=read(),count=cart.reduce((s,x)=>s+(Number(x.quantity)||0),0),subtotal=cart.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.quantity)||0),0);
+ document.getElementById('meaBagDrawerCount').textContent=count;
+ document.getElementById('meaBagDrawerSubtotal').textContent=money(subtotal);
+ if(!cart.length){itemsEl.innerHTML='<div class="mea-bag-empty">Your bag is currently empty.<br>Discover pieces made to feel like you.</div>';return;}
+ itemsEl.innerHTML=cart.map((x,i)=>'<article class="mea-bag-item"><img src="'+esc(x.image||'')+'" alt="'+esc(x.name||'MEA piece')+'" onerror="this.style.visibility=\'hidden\'"><div><h3 class="mea-bag-item-name">'+esc(x.name||'MEA piece')+'</h3><div class="mea-bag-meta">'+(x.size?'Size: '+esc(x.size)+'<br>':'')+(x.color?'Colour: '+esc(x.color)+'<br>':'')+'Qty: '+(Number(x.quantity)||1)+'</div><div class="mea-bag-price">'+money(x.price)+'</div><div class="mea-bag-controls"><button type="button" data-bag-change="-1" data-index="'+i+'" aria-label="Decrease quantity">−</button><span>'+(Number(x.quantity)||1)+'</span><button type="button" data-bag-change="1" data-index="'+i+'" aria-label="Increase quantity">+</button><button type="button" class="mea-bag-remove" data-bag-remove="'+i+'">REMOVE</button></div></div></article>').join('');};
+ const open=()=>{render();drawer.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('mea-bag-open');drawer.setAttribute('aria-hidden','false');overlay.setAttribute('aria-hidden','false');document.getElementById('meaBagClose').focus()};
+ document.addEventListener('click',e=>{const bag=e.target.closest('a.bag, a.mea-icon-link[aria-label="Bag"]');if(bag){e.preventDefault();open();return;}
+ const change=e.target.closest('[data-bag-change]');if(change){const a=read(),i=Number(change.dataset.index);if(!a[i])return;a[i].quantity=Math.max(1,Math.min(20,(Number(a[i].quantity)||1)+Number(change.dataset.bagChange)));write(a);render();return;}
+ const remove=e.target.closest('[data-bag-remove]');if(remove){const a=read();a.splice(Number(remove.dataset.bagRemove),1);write(a);render();}});
+ document.getElementById('meaBagClose').addEventListener('click',close);overlay.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.addEventListener('storage',render);window.addEventListener('lunera:catalogue-updated',render);
+ document.addEventListener('mea:bag-updated',render);
+})();
+</script>
 </body></html>
