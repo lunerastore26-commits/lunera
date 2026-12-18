@@ -2280,5 +2280,22 @@ html body section#about.intro .lunera-intro-link,
 html body section#about.intro .lunera-intro-link span{color:#800020!important}
 html body section#about.intro .lunera-intro-link{border-color:#800020!important}
 </style>
+<style id="mea-top-navigation-all-white-v1">
+html body>header.mea-editorial-header.mea-at-top,
+html body>header.mea-editorial-header.mea-at-top.mea-nav-scrolled{color:#fff!important}
+html body>header.mea-editorial-header.mea-at-top .logo,
+html body>header.mea-editorial-header.mea-at-top .logo *,
+html body>header.mea-editorial-header.mea-at-top nav a,
+html body>header.mea-editorial-header.mea-at-top nav button,
+html body>header.mea-editorial-header.mea-at-top .bag-count{color:#fff!important}
+html body>header.mea-editorial-header.mea-at-top .logo .mea-submark{color:rgba(255,255,255,.82)!important}
+html body>header.mea-editorial-header.mea-at-top nav a:after,
+html body>header.mea-editorial-header.mea-at-top nav button:after{background:#fff!important}
+html body>header.mea-editorial-header.mea-at-top .bag{border-color:rgba(255,255,255,.8)!important}
+html body>header.mea-editorial-header.mea-at-top .bag-count{background:transparent!important;border:1px solid #fff!important}
+</style>
+<script id="mea-top-navigation-all-white-v1-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header');if(!h)return;let raf=false;const update=()=>{h.classList.toggle('mea-at-top',(window.scrollY||document.documentElement.scrollTop||0)<=10);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('pageshow',update)})();
+</script>
 </body>
 </html>
