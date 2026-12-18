@@ -2657,3 +2657,55 @@ const tick=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
 paint();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});addEventListener('pageshow',tick);if('ResizeObserver'in window){const ro=new ResizeObserver(tick);ro.observe(start);ro.observe(h)}
 })();
 </script>
+
+<style id="mea-navbar-hard-final-v6">
+/* Authoritative final navbar layer, intentionally last in document. */
+html body>header.mea-editorial-header{
+ position:fixed!important;top:12px!important;left:16px!important;right:16px!important;bottom:auto!important;
+ width:auto!important;max-width:1480px!important;height:68px!important;min-height:68px!important;
+ margin:0 auto!important;transform:none!important;animation:none!important;filter:none!important;opacity:1!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:0 clamp(22px,3.2vw,48px)!important;overflow:visible!important;
+ -webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;
+}
+html body>header.mea-editorial-header>.logo{
+ position:absolute!important;left:50%!important;top:50%!important;right:auto!important;
+ transform:translate(-50%,-50%)!important;filter:none!important;opacity:1!important;text-shadow:none!important;
+}
+html body>header.mea-editorial-header>nav.mea-home-nav{
+ position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:100%!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ margin:0!important;padding:0!important;pointer-events:none!important;
+}
+html body>header.mea-editorial-header .mea-nav-left,
+html body>header.mea-editorial-header .mea-nav-right{
+ display:flex!important;align-items:center!important;gap:clamp(16px,2vw,30px)!important;
+ min-width:0!important;margin:0!important;padding:0!important;white-space:nowrap!important;pointer-events:auto!important;
+}
+html body>header.mea-editorial-header .mea-nav-left{margin-right:auto!important;padding-right:clamp(18px,4vw,64px)!important}
+html body>header.mea-editorial-header .mea-nav-right{margin-left:auto!important;padding-left:clamp(18px,4vw,64px)!important;justify-content:flex-end!important}
+html body>header.mea-editorial-header nav a,
+html body>header.mea-editorial-header nav button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:38px!important;padding:0!important;margin:0!important;
+ font-family:Montserrat,Arial,sans-serif!important;font-size:11px!important;font-weight:600!important;
+ letter-spacing:.08em!important;line-height:1.4!important;text-transform:uppercase!important;
+ text-shadow:none!important;filter:none!important;opacity:1!important;-webkit-font-smoothing:antialiased!important;
+}
+html body>header.mea-editorial-header .logo .mea-wordmark{ text-shadow:none!important;filter:none!important;-webkit-font-smoothing:antialiased!important}
+html body>header.mea-editorial-header nav a:after,html body>header.mea-editorial-header nav button:after{transition:none!important}
+@media(max-width:760px){
+ html body>header.mea-editorial-header{top:8px!important;left:8px!important;right:8px!important;height:60px!important;min-height:60px!important;padding:0 12px!important}
+ html body>header.mea-editorial-header .mea-nav-left,html body>header.mea-editorial-header .mea-nav-right{gap:10px!important}
+ html body>header.mea-editorial-header nav a,html body>header.mea-editorial-header nav button{font-size:9px!important;letter-spacing:.035em!important}
+ html body>header.mea-editorial-header .logo .mea-wordmark{font-size:22px!important}
+ html body>header.mea-editorial-header .logo .mea-submark{font-size:6px!important}
+ html body>header.mea-editorial-header .mea-nav-left>a[href="#about"],html body>header.mea-editorial-header .mea-nav-left>a[href="#contact"],html body>header.mea-editorial-header #profileLink{display:none!important}
+}
+@media(max-width:390px){
+ html body>header.mea-editorial-header .mea-nav-left,html body>header.mea-editorial-header .mea-nav-right{gap:7px!important}
+ html body>header.mea-editorial-header nav a,html body>header.mea-editorial-header nav button{font-size:8px!important;letter-spacing:0!important}
+ html body>header.mea-editorial-header .logo .mea-wordmark{font-size:19px!important}
+}
+</style>
