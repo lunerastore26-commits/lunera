@@ -67,7 +67,61 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 }
 
 </style>
-<style id="mea-by-moshim-wordmark">.logo,.footer-brand,.brand{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important}.mea-wordmark{font-family:"Bodoni Moda",Georgia,serif!important;font-size:1em!important;font-weight:700!important;letter-spacing:.12em!important;line-height:1!important}.mea-submark{display:block!important;font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important;font-style:normal!important}.footer-brand .mea-submark{font-size:8px!important}@media(max-width:560px){.logo .mea-submark{font-size:7px!important;letter-spacing:.18em!important}}</style></head><body>
+<style id="mea-by-moshim-wordmark">.logo,.footer-brand,.brand{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important}.mea-wordmark{font-family:"Bodoni Moda",Georgia,serif!important;font-size:1em!important;font-weight:700!important;letter-spacing:.12em!important;line-height:1!important}.mea-submark{display:block!important;font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important;font-style:normal!important}.footer-brand .mea-submark{font-size:8px!important}@media(max-width:560px){.logo .mea-submark{font-size:7px!important;letter-spacing:.18em!important}}</style>
+<style id="mea-floating-navigation-v1">
+/* MEA floating navigation: consistent across storefront pages */
+body:not(#top){padding-top:104px}
+header{
+  position:fixed!important;top:12px!important;left:50%!important;right:auto!important;
+  width:calc(100% - 36px)!important;max-width:1440px!important;min-height:64px!important;height:auto!important;
+  margin:0!important;padding:13px clamp(18px,4vw,54px)!important;
+  transform:translateX(-50%)!important;z-index:1000!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;border:1px solid rgba(21,18,18,.10)!important;border-radius:2px!important;
+  background:rgba(247,244,239,.96)!important;color:#151212!important;
+  box-shadow:0 8px 28px rgba(21,18,18,.10)!important;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:background .35s ease,color .35s ease,box-shadow .35s ease,top .35s ease,border-color .35s ease!important;
+}
+header .logo,header .brand,header .back,header>a{color:#151212!important}
+header nav a,header nav button,header nav span{color:#151212!important}
+header .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
+header .bag-count{background:#17352b!important;color:#fff!important}
+header.mea-nav-scrolled{
+  top:8px!important;background:rgba(21,18,18,.97)!important;color:#f7f4ef!important;
+  border-color:rgba(247,244,239,.16)!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
+}
+header.mea-nav-scrolled .logo,header.mea-nav-scrolled .brand,header.mea-nav-scrolled .back,
+header.mea-nav-scrolled>a,header.mea-nav-scrolled nav a,header.mea-nav-scrolled nav button,
+header.mea-nav-scrolled nav span{color:#f7f4ef!important}
+header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#f7f4ef!important}
+header.mea-nav-scrolled .bag-count{background:#f7f4ef!important;color:#151212!important}
+body#top header{background:rgba(21,18,18,.20)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important}
+body#top header .logo,body#top header nav a,body#top header nav button,body#top header nav span{color:#fff!important}
+body#top header .bag{border-color:rgba(255,255,255,.75)!important;color:#fff!important}
+body#top header.mea-nav-scrolled{background:rgba(247,244,239,.97)!important;color:#151212!important;border-color:rgba(21,18,18,.10)!important;box-shadow:0 8px 28px rgba(21,18,18,.10)!important}
+body#top header.mea-nav-scrolled .logo,body#top header.mea-nav-scrolled nav a,
+body#top header.mea-nav-scrolled nav button,body#top header.mea-nav-scrolled nav span{color:#151212!important}
+body#top header.mea-nav-scrolled .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
+header nav{align-items:center!important;gap:clamp(12px,2vw,30px)!important}
+header nav a,header nav button{transition:color .3s ease,opacity .25s ease!important}
+header .collection-dropdown{z-index:1002}
+@media(max-width:850px){
+ body:not(#top){padding-top:112px}
+ header{top:8px!important;width:calc(100% - 20px)!important;padding:12px 15px!important;gap:12px!important;border-radius:2px!important}
+ header nav{gap:12px!important;flex-wrap:wrap!important;justify-content:flex-end!important}
+ header nav a,header nav button{font-size:9px!important;letter-spacing:1px!important}
+ body#top header{padding:12px 15px!important}
+ body#top header nav>a:not(.bag){display:none!important}
+}
+@media(max-width:520px){
+ header{min-height:58px!important}
+ header .logo,header .brand{font-size:23px!important}
+ header nav{gap:9px!important}
+}
+@media(prefers-reduced-motion:reduce){header{transition:none!important}}
+</style>
+</head><body>
 <header class="top"><a class="brand" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a><a href="index.html">Return to store</a></header>
 <main class="wrap">
 <h1>Shipping & Returns</h1><div class="sub">A considered experience, from order to aftercare.</div>
@@ -90,4 +144,12 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 <h2>Contact</h2>
 <p>For return or exchange support, email <a href="mailto:lunerastore26@gmail.com">lunerastore26@gmail.com</a> and mention your order number.</p>
 <p>This policy does not limit any consumer rights available under applicable Indian law.</p>
-</main><footer class="foot">© 2026 LUNÉRA. ELEGANCE IN EVERY LAYER.</footer></body></html>
+</main><footer class="foot">© 2026 LUNÉRA. ELEGANCE IN EVERY LAYER.</footer>
+<script id="mea-floating-navigation-script">
+(()=>{const h=document.querySelector("body > header");if(!h)return;
+ const update=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>48);
+ update();window.addEventListener("scroll",update,{passive:true});
+})();
+</script>
+
+</body></html>
