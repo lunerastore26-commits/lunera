@@ -1252,6 +1252,19 @@ header.mea-editorial-header.mea-nav-scrolled{
 </style>
 
 <script id="mea-font-ready">(function(){var root=document.documentElement,done=false;function reveal(){if(done)return;done=true;root.classList.remove("mea-fonts-pending");root.classList.add("mea-fonts-ready")}var fallback=setTimeout(reveal,4000);try{if(document.fonts&&document.fonts.ready){Promise.all([document.fonts.load('400 16px "Bodoni Moda"'),document.fonts.load('400 16px "Cormorant Garamond"'),document.fonts.load('400 16px "Montserrat"'),document.fonts.ready]).then(function(){clearTimeout(fallback);reveal()},function(){clearTimeout(fallback);reveal()})}else{reveal()}}catch(e){clearTimeout(fallback);reveal()}})();</script>
+
+<style id="mea-unified-collection-covers-v2">
+/* One unified category collection: every cover uses the former Nightwear frame. */
+#collection.collection{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:25px!important;row-gap:25px!important}
+#collection .section-heading{grid-column:1/-1!important;margin-bottom:20px!important}
+#collection .editorial-tile,#collection .feature{width:100%!important;height:520px!important;min-height:520px!important;margin:0!important;position:relative!important;overflow:hidden!important}
+#collection .editorial-tile img,#collection .feature img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#collection .editorial-overlay,#collection .feature-overlay{padding:40px!important}
+#collection .editorial-title,#collection .feature-overlay h3{font-size:clamp(40px,5vw,62px)!important}
+@media(max-width:850px){#collection.collection{grid-template-columns:minmax(0,1fr)!important;row-gap:18px!important}#collection .editorial-tile,#collection .feature{height:450px!important;min-height:450px!important}#collection .editorial-overlay,#collection .feature-overlay{padding:30px!important}}
+@media(max-width:500px){#collection .editorial-tile,#collection .feature{height:400px!important;min-height:400px!important}#collection .editorial-overlay,#collection .feature-overlay{padding:24px!important}#collection .editorial-title,#collection .feature-overlay h3{font-size:clamp(34px,10vw,46px)!important}}
+</style>
+
 </head>
 
 
@@ -1458,10 +1471,7 @@ Buy Now
 
 </div>
 
-</section>
 
-
-<section class="feature-grid">
 
 <a href="product.html?category=Nightwear" class="feature">
 
