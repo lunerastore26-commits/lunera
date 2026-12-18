@@ -2474,3 +2474,23 @@ html body>header.mea-editorial-header.mea-white-until-about .bag-count{backgroun
 <script id="mea-white-nav-until-different-kind-script">
 (()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('#about');if(!h||!s)return;let raf=false;const update=()=>{const edge=h.getBoundingClientRect().bottom+2;const before=s.getBoundingClientRect().top>edge;h.classList.toggle('mea-white-until-about',before);if(before){h.style.setProperty('color','#fff','important');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.setProperty('color','#fff','important'));const b=h.querySelector('.bag');if(b)b.style.setProperty('border-color','rgba(255,255,255,.8)','important')}else{h.style.removeProperty('color');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.removeProperty('color'));const b=h.querySelector('.bag');if(b)b.style.removeProperty('border-color')}raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});addEventListener('pageshow',tick);if('ResizeObserver'in window)new ResizeObserver(tick).observe(s)})();
 </script>
+
+
+<style id="mea-moshim-founder-section-grey">
+html body>section.statement{
+  background:#77736f!important;
+  background-color:#77736f!important;
+  color:#f3f0ea!important;
+}
+html body>section.statement *,
+html body>section.statement h2,
+html body>section.statement p,
+html body>section.statement .founder-credit,
+html body>section.statement .founder-label,
+html body>section.statement .founder-name,
+html body>section.statement .founder-and{
+  color:#f3f0ea!important;
+}
+html body>section.statement:before,
+html body>section.statement:after{border-color:rgba(243,240,234,.35)!important}
+</style>
