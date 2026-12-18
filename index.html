@@ -2596,3 +2596,22 @@ html body>header.mea-editorial-header .mea-nav-right .bag-count{flex:0 0 auto!im
 @media(max-width:760px){html body>header.mea-editorial-header{top:8px!important;width:calc(100% - 16px)!important;height:60px!important;min-height:60px!important;padding:0 12px!important;border-radius:3px!important}html body>header.mea-editorial-header>.logo{max-width:30%!important}html body>header.mea-editorial-header .logo .mea-wordmark{font-size:22px!important;letter-spacing:.09em!important}html body>header.mea-editorial-header .logo .mea-submark{font-size:5.5px!important;letter-spacing:.16em!important}html body>header.mea-editorial-header .mea-nav-left,html body>header.mea-editorial-header .mea-nav-right{gap:9px!important}html body>header.mea-editorial-header .mea-nav-left{padding-right:10px!important}html body>header.mea-editorial-header .mea-nav-right{padding-left:10px!important}html body>header.mea-editorial-header nav a,html body>header.mea-editorial-header nav button{font-size:7px!important;letter-spacing:.035em!important;min-height:30px!important}html body>header.mea-editorial-header .mea-nav-left>a[href="#about"],html body>header.mea-editorial-header .mea-nav-left>a[href="#contact"],html body>header.mea-editorial-header #profileLink{display:none!important}}
 @media(max-width:390px){html body>header.mea-editorial-header{padding:0 9px!important}html body>header.mea-editorial-header .mea-nav-left,html body>header.mea-editorial-header .mea-nav-right{gap:6px!important}html body>header.mea-editorial-header nav a,html body>header.mea-editorial-header nav button{font-size:6.5px!important;letter-spacing:0!important}html body>header.mea-editorial-header .logo .mea-wordmark{font-size:20px!important}}
 </style>
+<style id="mea-nav-white-from-elevated-v1">
+html body>header.mea-editorial-header.mea-nav-lower-white nav a,
+html body>header.mea-editorial-header.mea-nav-lower-white nav button,
+html body>header.mea-editorial-header.mea-nav-lower-white>.logo,
+html body>header.mea-editorial-header.mea-nav-lower-white>.logo *,
+html body>header.mea-editorial-header.mea-nav-lower-white .bag-count{color:#fff!important}
+html body>header.mea-editorial-header.mea-nav-lower-white nav a:after,
+html body>header.mea-editorial-header.mea-nav-lower-white nav button:after{background:#fff!important}
+html body>header.mea-editorial-header.mea-nav-lower-white .bag-count{background:transparent!important;border:1px solid #fff!important}
+</style>
+<script id="mea-nav-white-from-elevated-v1">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),start=document.getElementById('meaElevated');if(!h||!start)return;
+let raf=false;
+const update=()=>{const edge=h.getBoundingClientRect().bottom+24;const r=start.getBoundingClientRect();const passed=r.top<=edge;
+h.classList.toggle('mea-nav-lower-white',passed);raf=false};
+const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};
+update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});addEventListener('pageshow',tick);
+})();
+</script>
