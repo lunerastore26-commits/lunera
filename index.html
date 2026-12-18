@@ -2494,3 +2494,33 @@ html body>section.statement .founder-and{
 html body>section.statement:before,
 html body>section.statement:after{border-color:rgba(243,240,234,.35)!important}
 </style>
+
+
+<style id="mea-founder-nav-grey-offwhite">
+html body>header.mea-editorial-header.mea-founder-active{
+ background:#77736f!important;
+ background-color:#77736f!important;
+ color:#f3f0ea!important;
+ border-color:rgba(243,240,234,.35)!important;
+}
+html body>header.mea-editorial-header.mea-founder-active .logo,
+html body>header.mea-editorial-header.mea-founder-active .logo *,
+html body>header.mea-editorial-header.mea-founder-active nav a,
+html body>header.mea-editorial-header.mea-founder-active nav button,
+html body>header.mea-editorial-header.mea-founder-active .bag-count{
+ color:#f3f0ea!important;
+}
+html body>header.mea-editorial-header.mea-founder-active nav a:after,
+html body>header.mea-editorial-header.mea-founder-active nav button:after{
+ background:#f3f0ea!important;
+}
+html body>header.mea-editorial-header.mea-founder-active .bag{
+ border-color:rgba(243,240,234,.8)!important;
+}
+html body>header.mea-editorial-header.mea-founder-active .bag-count{
+ background:transparent!important;border:1px solid #f3f0ea!important;
+}
+</style>
+<script id="mea-founder-nav-grey-offwhite-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('section.statement');if(!h||!s)return;let raf=false;const update=()=>{const edge=h.getBoundingClientRect().bottom+2,r=s.getBoundingClientRect(),active=r.top<=edge&&r.bottom>edge;h.classList.toggle('mea-founder-active',active);if(active){h.style.setProperty('background-color','#77736f','important');h.style.setProperty('color','#f3f0ea','important');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.setProperty('color','#f3f0ea','important'));const b=h.querySelector('.bag');if(b)b.style.setProperty('border-color','rgba(243,240,234,.8)','important')}else{h.style.removeProperty('background-color');h.style.removeProperty('color');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.removeProperty('color'));const b=h.querySelector('.bag');if(b)b.style.removeProperty('border-color')}raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window)new ResizeObserver(tick).observe(s)})();
+</script>
