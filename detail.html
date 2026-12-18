@@ -714,6 +714,28 @@ header.mea-editorial-header #manageLink,header.mea-editorial-header #customerVie
  document.addEventListener('mea:bag-updated',render);
 })();
 </script>
+<style id="mea-home-theme-unified-v1">
+:root{--mea-paper:#f4f0e9;--mea-ink:#29211e;--mea-burgundy:#800020;--mea-rose:#b76e79;--mea-line:rgba(45,35,31,.14)}
+html,body{background:var(--mea-paper)!important;color:var(--mea-ink)!important;font-family:Montserrat,Arial,sans-serif!important}
+body{font-size:13px!important;line-height:1.65!important}
+h1,h2,h3,h4,.page-title,.section-title,.logo-text{font-family:'Bodoni Moda',Georgia,serif!important;color:var(--mea-ink)!important;font-weight:500!important;letter-spacing:.015em}
+body>header,body>header.top{position:sticky!important;top:9px!important;z-index:1200!important;box-sizing:border-box!important;width:calc(100% - 40px)!important;max-width:1440px!important;min-height:66px!important;margin:9px auto 24px!important;padding:10px clamp(16px,3vw,48px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;border:1px solid var(--mea-line)!important;border-radius:3px!important;background:rgba(244,240,233,.97)!important;color:var(--mea-ink)!important;box-shadow:0 8px 30px rgba(35,27,24,.10)!important;-webkit-backdrop-filter:blur(20px) saturate(135%)!important;backdrop-filter:blur(20px) saturate(135%)!important}
+body>header nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(12px,2vw,28px)!important}
+body>header nav a,body>header nav button,body>header>a:not(.logo){color:var(--mea-ink)!important;background:transparent!important;border:0!important;font:500 9px/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase!important;text-decoration:none!important}
+body>header .logo,body>header .brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;text-decoration:none!important;color:var(--mea-ink)!important;white-space:nowrap!important}
+body>header .mea-wordmark,body>header .logo-text{font-family:'Bodoni Moda',Georgia,serif!important;font-size:28px!important;line-height:1!important;letter-spacing:3px!important;color:var(--mea-ink)!important}
+body>header .mea-submark{font:500 6px/1.5 Montserrat,Arial,sans-serif!important;letter-spacing:2px!important;color:var(--mea-ink)!important}
+button,.button,[type=button],[type=submit],.btn{background:var(--mea-burgundy)!important;color:#fff!important;border:1px solid var(--mea-burgundy)!important;border-radius:0!important;box-shadow:none!important;font-family:Montserrat,Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;transition:background .25s ease,color .25s ease,border-color .25s ease!important}
+button:hover,.button:hover,[type=button]:hover,[type=submit]:hover,.btn:hover{background:var(--mea-ink)!important;border-color:var(--mea-ink)!important;color:#fff!important}
+input,select,textarea{background:#fff!important;color:var(--mea-ink)!important;border:1px solid rgba(41,33,30,.22)!important;border-radius:0!important;font-family:Montserrat,Arial,sans-serif!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--mea-burgundy)!important;border-color:var(--mea-burgundy)!important}
+.card,.panel,.content-card,.auth-card,.checkout-card,.summary-card,.policy-card,.profile-card,.product-info,.product-details{background:rgba(255,255,255,.72)!important;border-color:var(--mea-line)!important;box-shadow:0 8px 28px rgba(41,33,30,.045)!important;border-radius:0!important}
+hr{border-color:var(--mea-line)!important}
+body>footer,body>footer#contact,footer#contact{background:#000!important;color:#f2ede4!important;border-color:#000!important}
+body>footer *,body>footer#contact *,footer#contact *{color:#f2ede4!important}
+body>footer a:hover,footer#contact a:hover{color:var(--mea-rose)!important}
+@media(max-width:700px){body>header,body>header.top{top:6px!important;width:calc(100% - 16px)!important;min-height:60px!important;margin:6px auto 18px!important;padding:8px 10px!important;gap:8px!important}body>header nav{gap:clamp(7px,1.8vw,13px)!important;flex-wrap:wrap!important}body>header nav a,body>header nav button,body>header>a:not(.logo){font-size:7px!important;letter-spacing:.045em!important}body>header .mea-wordmark,body>header .logo-text{font-size:22px!important;letter-spacing:2px!important}body>header .mea-submark{font-size:5.5px!important;letter-spacing:1.5px!important}}
+</style>
 </body>
 </html>
 
