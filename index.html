@@ -869,6 +869,22 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 @media(max-width:560px){.logo .mea-submark{font-size:7px!important;letter-spacing:.18em!important}}
 </style>
 
+<style id="mea-hero-top-whitespace">
+/* Clean white breathing space between the full-width navigation and homepage hero */
+body#top > .hero{
+  margin-top:88px!important;
+  height:calc(100vh - 88px)!important;
+  min-height:560px!important;
+}
+@media(max-width:760px){
+  body#top > .hero{
+    margin-top:76px!important;
+    height:calc(100svh - 76px)!important;
+    min-height:520px!important;
+  }
+}
+</style>
+
 <style id="mea-floating-navigation-v1">
 /* MEA floating navigation: consistent across storefront pages */
 body:not(#top){padding-top:104px}
