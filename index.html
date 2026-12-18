@@ -2245,28 +2245,30 @@ const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEv
 
 
 
-<style id="mea-collection-black-white-nav-v2">
-html body #collection.collection{background:#050505!important;color:#fff!important;border-top-color:rgba(255,255,255,.16)!important}
-html body #collection.collection .section-heading,
-html body #collection.collection .section-title,
-html body #collection.collection .editorial-overlay,
-html body #collection.collection .editorial-overlay *,
-html body #collection.collection .feature-overlay,
-html body #collection.collection .feature-overlay *,
-html body #collection.collection .editorial-title,
-html body #collection.collection .editorial-description{color:#fff!important}
-html body>header.mea-editorial-header.mea-collection-active,
-html body>header.mea-editorial-header.mea-collection-active.mea-nav-scrolled{background:#050505!important;background-color:#050505!important;color:#fff!important;border-bottom-color:rgba(255,255,255,.2)!important;box-shadow:0 0 0 20px rgba(5,5,5,.18),0 8px 28px rgba(0,0,0,.2)!important}
-html body>header.mea-editorial-header.mea-collection-active .logo,
-html body>header.mea-editorial-header.mea-collection-active .logo *,
-html body>header.mea-editorial-header.mea-collection-active nav a,
-html body>header.mea-editorial-header.mea-collection-active nav button,
-html body>header.mea-editorial-header.mea-collection-active .bag-count{color:#fff!important}
-html body>header.mea-editorial-header.mea-collection-active .logo .mea-submark{color:rgba(255,255,255,.76)!important}
-html body>header.mea-editorial-header.mea-collection-active .bag-count{background:#fff!important;color:#050505!important}
+
+<style id="mea-collection-black-white-final">
+html body section#collection.collection{background:#000!important;color:#fff!important;border-color:#fff!important}
+html body section#collection.collection *{color:#fff!important}
+html body section#collection.collection .tile-button,
+html body section#collection.collection .tile-button.buy{color:#fff!important;border-color:#fff!important;background:transparent!important}
+html body section#collection.collection .editorial-overlay,
+html body section#collection.collection .feature-overlay{background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.08) 75%)!important}
+html body>header.mea-editorial-header.mea-collection-active{background:#000!important;color:#fff!important;border-color:rgba(255,255,255,.2)!important}
+html body>header.mea-editorial-header.mea-collection-active *{color:#fff!important}
+html body>header.mea-editorial-header.mea-collection-active .bag-count{background:#fff!important;color:#000!important}
 </style>
-<script id="mea-collection-black-white-nav-v2-script">
-(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.getElementById('collection');if(!h||!s)return;let raf=false;const sync=()=>{const edge=h.getBoundingClientRect().bottom+24,r=s.getBoundingClientRect(),active=r.top<=edge&&r.bottom>edge;h.classList.toggle('mea-collection-active',active);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(sync)}};sync();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window){new ResizeObserver(tick).observe(s)}})();
+<script id="mea-collection-black-white-final-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('section#collection');if(!h||!s)return;
+const setImportant=(el,p,v)=>el.style.setProperty(p,v,'important');
+let active=false,raf=false;
+const sync=()=>{const edge=h.getBoundingClientRect().bottom+2,r=s.getBoundingClientRect(),next=r.top<=edge&&r.bottom>edge;
+if(next!==active){active=next;h.classList.toggle('mea-collection-active',active);
+if(active){setImportant(h,'background-color','#000');setImportant(h,'color','#fff');setImportant(h,'border-bottom-color','rgba(255,255,255,.2)');h.querySelectorAll('a,button,.logo,.logo *,nav *').forEach(el=>setImportant(el,'color','#fff'));const count=h.querySelector('.bag-count');if(count){setImportant(count,'background-color','#fff');setImportant(count,'color','#000')}}
+else{['background-color','color','border-bottom-color'].forEach(p=>h.style.removeProperty(p));h.querySelectorAll('a,button,.logo,.logo *,nav *').forEach(el=>el.style.removeProperty('color'));const count=h.querySelector('.bag-count');if(count){count.style.removeProperty('background-color');count.style.removeProperty('color')}}
+}
+raf=false};
+const tick=()=>{if(!raf){raf=true;requestAnimationFrame(sync)}};sync();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window)new ResizeObserver(tick).observe(s);
+})();
 </script>
 </body>
 </html>
