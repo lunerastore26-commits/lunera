@@ -2709,3 +2709,66 @@ html body>header.mea-editorial-header nav a:after,html body>header.mea-editorial
  html body>header.mea-editorial-header .logo .mea-wordmark{font-size:19px!important}
 }
 </style>
+
+
+<style id="mea-navbar-three-line-accent-v1">
+html body>header.mea-editorial-header{isolation:isolate!important;z-index:5000!important}
+html body>header.mea-editorial-header:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ left:0!important;right:0!important;top:-9px!important;height:1px!important;
+ background:currentColor!important;opacity:.42!important;
+ box-shadow:0 4px 0 currentColor,0 8px 0 currentColor!important;
+ pointer-events:none!important;
+}
+html body>header.mea-editorial-header:after{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ left:0!important;right:0!important;bottom:-9px!important;height:1px!important;
+ background:currentColor!important;opacity:.28!important;
+ box-shadow:0 -4px 0 currentColor,0 -8px 0 currentColor!important;
+ pointer-events:none!important;
+}
+</style>
+<script id="mea-navbar-top-and-different-kind-v1">
+(()=> {
+ const h=document.querySelector('body>header.mea-editorial-header');
+ const diff=document.querySelector('#about');
+ if(!h)return;
+ let queued=false;
+ const apply=()=>{
+  const top=(window.scrollY||document.documentElement.scrollTop||0)<=10;
+  const edge=h.getBoundingClientRect().bottom+24;
+  const onDifferent=!!diff && diff.getBoundingClientRect().top<=edge && diff.getBoundingClientRect().bottom>edge;
+  if(top){
+   h.style.setProperty('background','#050505','important');
+   h.style.setProperty('background-color','#050505','important');
+   h.style.setProperty('color','#fff','important');
+   h.style.setProperty('border-color','rgba(255,255,255,.24)','important');
+   h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count,svg').forEach(el=>{
+    el.style.setProperty('color','#fff','important');
+    if(el.tagName.toLowerCase()==='svg')el.style.setProperty('stroke','#fff','important');
+   });
+   const bag=h.querySelector('.bag');if(bag)bag.style.setProperty('border-color','rgba(255,255,255,.8)','important');
+   const count=h.querySelector('.bag-count');if(count){count.style.setProperty('background','transparent','important');count.style.setProperty('border','1px solid #fff','important')}
+   h.dataset.meaTopPalette='black-white';
+  } else if(onDifferent){
+   h.style.setProperty('background','#fff','important');
+   h.style.setProperty('background-color','#fff','important');
+   h.style.setProperty('color','#800020','important');
+   h.style.setProperty('border-color','rgba(128,0,32,.24)','important');
+   h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count,svg').forEach(el=>{
+    el.style.setProperty('color','#800020','important');
+    if(el.tagName.toLowerCase()==='svg')el.style.setProperty('stroke','#800020','important');
+   });
+   const bag=h.querySelector('.bag');if(bag)bag.style.setProperty('border-color','rgba(128,0,32,.72)','important');
+   const count=h.querySelector('.bag-count');if(count){count.style.setProperty('background','transparent','important');count.style.setProperty('border','1px solid #800020','important')}
+   h.dataset.meaTopPalette='different-kind-white-burgundy';
+  } else {
+   h.dataset.meaTopPalette='section-controller';
+  }
+  queued=false;
+ };
+ const tick=()=>{if(!queued){queued=true;requestAnimationFrame(apply)}};
+ apply();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});addEventListener('pageshow',tick);
+ if('ResizeObserver'in window){const ro=new ResizeObserver(tick);ro.observe(h);if(diff)ro.observe(diff)}
+})();
+</script>
