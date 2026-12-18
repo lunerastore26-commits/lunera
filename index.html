@@ -1124,6 +1124,14 @@ button:hover,.btn:hover,.return:hover{background:var(--ea-accent)!important;bord
 .page-heading:after,.collection-heading:after{content:"";display:block;width:34px;height:1px;background:var(--ea-accent);margin:24px auto 0;opacity:.65}
 .order-box .total,.total{border-top-color:var(--ea-accent-line)!important}
 .status,.status-pill{color:var(--ea-accent)!important;border-color:var(--ea-accent-line)!important}
+
+/* True centre alignment for the stacked MEA hero lockup */
+.hero{position:relative!important;isolation:isolate}
+.hero .hero-image-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.hero .hero-content{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0 20px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;transform:none!important;z-index:2!important;gap:22px!important}
+.hero .lunera-hero-mea{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;margin:0 auto!important;padding:0!important;line-height:.76!important}
+.hero .lunera-hero-mea span{display:block!important;text-align:center!important;width:100%!important}
+.hero .hero-button{margin:0 auto!important;align-self:center!important}
 </style>\n<script>
 (()=>{document.documentElement.classList.add('ea-atelier');const ready=()=>document.body&&document.body.classList.add('ea-ready');if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();})();
 </script>\n</head>
