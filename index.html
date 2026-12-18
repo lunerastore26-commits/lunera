@@ -922,6 +922,21 @@ header .collection-dropdown{z-index:1002}
 }
 @media(prefers-reduced-motion:reduce){header{transition:none!important}}
 </style>
+
+<style id="mea-wordmark-font-lock">
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@500&display=block');
+html{font-synthesis:none}
+.logo .mea-wordmark,.brand .mea-wordmark,.footer-brand .mea-wordmark{
+ font-family:"Bodoni Moda",Georgia,serif!important;font-optical-sizing:auto!important;
+ font-size:1em!important;font-style:normal!important;font-weight:500!important;
+ letter-spacing:.12em!important;line-height:1!important;font-synthesis:none!important;
+}
+.logo .mea-submark,.brand .mea-submark,.footer-brand .mea-submark{
+ font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;
+ font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important;
+}
+@media(max-width:560px){.logo .mea-wordmark{font-size:1em!important}.logo .mea-submark{font-size:7px!important}}
+</style>
 </head>
 
 
@@ -930,7 +945,7 @@ header .collection-dropdown{z-index:1002}
 
 <header>
 
-<a href="index.html" class="logo" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a>
+<a href="index.html" class="logo" aria-label="MEA by Moshim home"><span class="mea-wordmark">MÉA</span><small class="mea-submark">BY MOSHIM</small></a>
 
 <nav>
 
@@ -1208,7 +1223,7 @@ THE HOUSE OF LUNÉRA · FOUNDED BY
 <div class="founder-names">
 
 <div class="founder-name">
-SONU QURESHI
+MOSHIM QURESHI
 </div>
 
 <div class="founder-and">
@@ -1229,7 +1244,7 @@ ADEEB QURESHI
 <footer id="contact">
   <div class="footer-grid">
     <div class="footer-brand-block">
-      <a class="footer-brand" href="index.html" aria-label="LUNÉRA home" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a>
+      <a class="footer-brand" href="index.html" aria-label="LUNÉRA home" aria-label="MEA by Moshim home"><span class="mea-wordmark">MÉA</span><small class="mea-submark">BY MOSHIM</small></a>
       <p class="footer-tagline">Elegance in Every Layer.</p>
     </div>
     <div class="footer-column">
@@ -1271,7 +1286,7 @@ ADEEB QURESHI
 
 /* Homepage hero is a repository asset, not a Firestore URL. */
 /* Editable founders' story synced through the shared Firestore catalogue */
-const defaultLuneraStory={"eyebrow":"THE PEOPLE BEHIND LUNÉRA","title":"Built on experience. Driven by a new vision.","intro":"LUNÉRA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.","sonuTitle":"Experience that shapes every layer.","sonuBody":"With 30 years of experience in manufacturing bras, panties and lingerie, Sonu Qureshi understands the craft behind intimate apparel—from product construction to the details that matter in everyday wear. That experience became the foundation for a new idea: to take that knowledge beyond manufacturing and build a brand of our own.","adeebTitle":"A new perspective. A shared ambition.","adeebBody":"As a new entrepreneur, Adeeb Qureshi brings fresh ideas, curiosity and the drive to grow LUNÉRA into a distinctive brand. Working alongside Sonu, he is focused on shaping the brand’s identity, reaching customers and building its future—one thoughtful step at a time.","closing":"Different journeys, one shared belief: create intimate essentials with care, confidence and timeless refinement."};
+const defaultLuneraStory={"eyebrow":"THE PEOPLE BEHIND LUNÉRA","title":"Built on experience. Driven by a new vision.","intro":"LUNÉRA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.","sonuTitle":"Experience that shapes every layer.","sonuBody":"With 30 years of experience in manufacturing bras, panties and lingerie, Moshim Qureshi understands the craft behind intimate apparel—from product construction to the details that matter in everyday wear. That experience became the foundation for a new idea: to take that knowledge beyond manufacturing and build a brand of our own.","adeebTitle":"A new perspective. A shared ambition.","adeebBody":"As a new entrepreneur, Adeeb Qureshi brings fresh ideas, curiosity and the drive to grow LUNÉRA into a distinctive brand. Working alongside Moshim, he is focused on shaping the brand’s identity, reaching customers and building its future—one thoughtful step at a time.","closing":"Different journeys, one shared belief: create intimate essentials with care, confidence and timeless refinement."};
 function renderLuneraStory(){
  let story=defaultLuneraStory;
  try{const saved=JSON.parse(localStorage.getItem("luneraStory")||"null");if(saved&&typeof saved==="object")story={...defaultLuneraStory,...saved}}catch(_){}
