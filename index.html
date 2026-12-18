@@ -2456,3 +2456,21 @@ html body>header.mea-editorial-header.mea-about-active .bag-count{background:tra
  if('ResizeObserver'in window)new ResizeObserver(tick).observe(section);
 })();
 </script>
+
+
+<style id="mea-white-nav-until-different-kind">
+html body>header.mea-editorial-header.mea-white-until-about,
+html body>header.mea-editorial-header.mea-white-until-about .logo,
+html body>header.mea-editorial-header.mea-white-until-about .logo *,
+html body>header.mea-editorial-header.mea-white-until-about nav a,
+html body>header.mea-editorial-header.mea-white-until-about nav button,
+html body>header.mea-editorial-header.mea-white-until-about .bag-count{color:#fff!important}
+html body>header.mea-editorial-header.mea-white-until-about .logo .mea-submark{color:rgba(255,255,255,.82)!important}
+html body>header.mea-editorial-header.mea-white-until-about nav a:after,
+html body>header.mea-editorial-header.mea-white-until-about nav button:after{background:#fff!important}
+html body>header.mea-editorial-header.mea-white-until-about .bag{border-color:rgba(255,255,255,.8)!important}
+html body>header.mea-editorial-header.mea-white-until-about .bag-count{background:transparent!important;border:1px solid #fff!important}
+</style>
+<script id="mea-white-nav-until-different-kind-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('#about');if(!h||!s)return;let raf=false;const update=()=>{const edge=h.getBoundingClientRect().bottom+2;const before=s.getBoundingClientRect().top>edge;h.classList.toggle('mea-white-until-about',before);if(before){h.style.setProperty('color','#fff','important');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.setProperty('color','#fff','important'));const b=h.querySelector('.bag');if(b)b.style.setProperty('border-color','rgba(255,255,255,.8)','important')}else{h.style.removeProperty('color');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.removeProperty('color'));const b=h.querySelector('.bag');if(b)b.style.removeProperty('border-color')}raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});addEventListener('pageshow',tick);if('ResizeObserver'in window)new ResizeObserver(tick).observe(s)})();
+</script>
