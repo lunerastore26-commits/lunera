@@ -228,7 +228,7 @@
 .footer-brand .mea-wordmark{font-size:1em!important}.footer-brand .mea-submark{font-size:8px!important}
 @media(max-width:560px){.logo .mea-submark{font-size:7px!important;letter-spacing:.18em!important}}
 </style>
-</head>
+<style id="mea-floating-navigation-v1">body:not(#top){padding-top:104px}header{position:fixed!important;top:12px!important;left:50%!important;width:calc(100% - 36px)!important;max-width:1440px!important;min-height:64px!important;height:auto!important;margin:0!important;padding:13px clamp(18px,4vw,54px)!important;transform:translateX(-50%)!important;z-index:1000!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;border:1px solid rgba(21,18,18,.1)!important;border-radius:2px!important;background:rgba(247,244,239,.96)!important;color:#151212!important;box-shadow:0 8px 28px rgba(21,18,18,.1)!important;backdrop-filter:blur(16px);transition:background .35s ease,color .35s ease,box-shadow .35s ease!important}header a{color:#151212!important}header.mea-nav-scrolled{top:8px!important;background:rgba(21,18,18,.97)!important;color:#f7f4ef!important}header.mea-nav-scrolled a{color:#f7f4ef!important}@media(max-width:850px){body:not(#top){padding-top:112px}header{top:8px!important;width:calc(100% - 20px)!important;padding:12px 15px!important}}@media(max-width:520px){header{min-height:58px!important}header .logo{font-size:23px!important}}</style></head>
 <body>
   <header>
     <a class="logo" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a>
@@ -396,5 +396,5 @@
       });
     })();
   </script>
-</body>
+<script id="mea-floating-navigation-script">(()=>{const h=document.querySelector("body>header");if(!h)return;const u=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>48);u();window.addEventListener("scroll",u,{passive:true})})();</script></body>
 </html>
