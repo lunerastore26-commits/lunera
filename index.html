@@ -2339,3 +2339,54 @@ html body>header.mea-editorial-header.mea-about-active .bag-count{
   border:1px solid #800020!important;
 }
 </style>
+
+<style id="mea-about-nav-burgundy-hardfix">
+html body>header.mea-editorial-header.mea-about-active,
+html body>header.mea-editorial-header.mea-about-active .logo,
+html body>header.mea-editorial-header.mea-about-active .logo *,
+html body>header.mea-editorial-header.mea-about-active nav a,
+html body>header.mea-editorial-header.mea-about-active nav button,
+html body>header.mea-editorial-header.mea-about-active .bag-count,
+html body>header.mea-editorial-header.mea-about-active .bag-count *{
+ color:#800020!important;
+}
+html body>header.mea-editorial-header.mea-about-active nav a:after,
+html body>header.mea-editorial-header.mea-about-active nav button:after{background:#800020!important}
+html body>header.mea-editorial-header.mea-about-active .bag{border-color:#800020!important}
+html body>header.mea-editorial-header.mea-about-active .bag-count{background:transparent!important;border:1px solid #800020!important}
+</style>
+<script id="mea-about-nav-burgundy-hardfix-script">
+(()=> {
+ const header=document.querySelector('body>header.mea-editorial-header');
+ const section=document.querySelector('#about');
+ if(!header||!section)return;
+ const targets=()=>[header,header.querySelector('.logo'),...header.querySelectorAll('.logo *,nav a,nav button,.bag-count')].filter(Boolean);
+ let active=false,frame=false;
+ const apply=()=>{
+  const edge=header.getBoundingClientRect().bottom+2;
+  const rect=section.getBoundingClientRect();
+  const next=rect.top<=edge&&rect.bottom>edge;
+  if(next!==active){
+   active=next;
+   header.classList.toggle('mea-about-active',active);
+   targets().forEach(el=>{
+    if(active)el.style.setProperty('color','#800020','important');
+    else el.style.removeProperty('color');
+   });
+   const bag=header.querySelector('.bag');
+   const count=header.querySelector('.bag-count');
+   if(bag)bag.style.setProperty('border-color',active?'#800020':'','important');
+   if(count){
+    count.style.setProperty('background',active?'transparent':'','important');
+    count.style.setProperty('border',active?'1px solid #800020':'','important');
+   }
+  }
+  frame=false;
+ };
+ const tick=()=>{if(!frame){frame=true;requestAnimationFrame(apply)}};
+ apply();
+ addEventListener('scroll',tick,{passive:true});
+ addEventListener('resize',tick,{passive:true});
+ if('ResizeObserver'in window)new ResizeObserver(tick).observe(section);
+})();
+</script>
