@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUNÉRA — Checkout</title>
+<title>MEA — Checkout</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#ffffff;color:#151212;font-family:Montserrat,sans-serif}header{background:#151212;padding:25px 8%;display:flex;justify-content:space-between;align-items:center}.logo{color:white;text-decoration:none;font:500 29px 'Bodoni Moda',serif;letter-spacing:2px}.back{color:white;text-decoration:none;font-size:9px;letter-spacing:2px}.container{width:84%;max-width:1100px;margin:60px auto 90px}h1{font:400 60px 'Bodoni Moda',serif;margin-bottom:40px}h2{font:400 30px 'Cormorant Garamond',serif;margin-bottom:22px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:55px}.form-box,.order-box{background:white;padding:30px}input,textarea{width:100%;padding:15px;margin-bottom:14px;border:1px solid #ddd;font:11px Montserrat,sans-serif}textarea{height:100px}button{width:100%;padding:18px;background:#111111;color:white;border:0;font:500 10px Montserrat,sans-serif;letter-spacing:2px;cursor:pointer}button:disabled{opacity:.6}.order{border-top:1px solid #151212}.order-row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;font-size:10px;line-height:1.6}.total{border-top:1px solid #ddd;margin-top:8px;padding-top:20px}.note{font-size:10px;line-height:1.8;opacity:.7;margin-top:18px}.error{display:none;color:#8a1c1c;font-size:11px;line-height:1.7;margin:12px 0}.success{display:none;text-align:center;padding:80px 15px}.success h2{font:400 46px 'Bodoni Moda',serif}.success p{font-size:11px;line-height:1.9;margin:18px 0}a.return{display:inline-block;background:#111111;color:white;padding:16px 25px;text-decoration:none;font-size:10px;letter-spacing:2px}.payment-options{display:grid;gap:12px;margin:8px 0 18px}.payment-option{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid #ddd;cursor:pointer}.payment-option input{width:auto;margin:2px 0 0}.payment-option strong{display:block;font-size:11px;margin-bottom:6px}.payment-option small{display:block;font-size:10px;line-height:1.7;opacity:.75}#emailStatusNote{margin-top:15px;font-size:12px}@media(max-width:850px){.container{width:90%;margin-top:40px}h1{font-size:46px}.grid{grid-template-columns:1fr;gap:35px}}@media(max-width:500px){header{padding:20px 6%}.container{width:90%}h1{font-size:40px}.form-box,.order-box{padding:20px}}
 
-/* LUNÉRA cross-device mobile layout repair */
+/* MEA cross-device mobile layout repair */
 @media (max-width: 760px) {
   *, *::before, *::after { box-sizing: border-box; }
   html, body { width: 100%; max-width: 100%; overflow-x: clip; }
@@ -217,7 +217,7 @@ footer,.footer,.foot,.site-footer,.footer-section,.footer-grid,.footer-bottom{ba
 footer *, .footer *, .foot *, .site-footer *, .footer-section *, .footer-grid *, .footer-bottom *{color:#fff!important}
 footer a:hover,.footer a:hover,.foot a:hover{color:#b8b8b5!important}
 </style>
-<style id="ea-atelier-system">\n/* ERA ATELIER INSPIRED — MEA / LUNÉRA unified luxury editorial system */
+<style id="ea-atelier-system">\n/* ERA ATELIER INSPIRED — MEA / MEA unified luxury editorial system */
 :root{--ea-paper:#f3f0e9;--ea-paper-2:#ebe6dc;--ea-ink:#191715;--ea-muted:#777168;--ea-line:rgba(25,23,21,.16);--ea-accent:#6b343d}
 html{background:var(--ea-paper);scroll-behavior:smooth}
 body{background:var(--ea-paper)!important;color:var(--ea-ink)!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -275,7 +275,7 @@ button:hover,.btn:hover,.return:hover{background:var(--ea-accent)!important;bord
 <body>
 <header><a href="index.html" class="logo" aria-label="MEA by Moshim home"><span class="mea-wordmark">MÉA</span><small class="mea-submark">BY MOSHIM</small></a><a href="cart.html" class="back">BACK TO BAG</a></header>
 <main class="container"><h1>Checkout</h1>
-<div id="authRequired" style="display:none;padding:28px;background:#fffdfa;border:1px solid #e9e2d9;margin:20px 0"><h2>Sign in to continue</h2><p>Your LUNÉRA orders are saved privately to your account. Please sign in or create an account before checkout.</p><a class="return" href="customer-auth.html?return=checkout.html">SIGN IN / CREATE ACCOUNT</a></div><div id="checkoutContent" style="display:none"><div class="grid"><section><h2>Delivery Details</h2><div class="form-box"><form id="form">
+<div id="authRequired" style="display:none;padding:28px;background:#fffdfa;border:1px solid #e9e2d9;margin:20px 0"><h2>Sign in to continue</h2><p>Your MEA orders are saved privately to your account. Please sign in or create an account before checkout.</p><a class="return" href="customer-auth.html?return=checkout.html">SIGN IN / CREATE ACCOUNT</a></div><div id="checkoutContent" style="display:none"><div class="grid"><section><h2>Delivery Details</h2><div class="form-box"><form id="form">
 <input id="name" placeholder="Full Name" required autocomplete="name">
 <input id="phone" placeholder="Phone Number" required inputmode="numeric" maxlength="10" autocomplete="tel">
 <input id="email" type="email" placeholder="Email Address (optional)" autocomplete="email">
@@ -290,7 +290,7 @@ button:hover,.btn:hover,.return:hover{background:var(--ea-accent)!important;bord
 <p style="font-size:10px;line-height:1.8;color:#71695f;margin:14px 0">By placing your order, you acknowledge our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="returns.html" target="_blank" rel="noopener">Shipping &amp; Returns Policy</a>, and our <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
 </form></div></section>
 <section><h2>Order Summary</h2><div class="order-box"><div id="order" class="order"></div><p class="note" id="paymentNote">Complimentary shipping. Payment is due on delivery. Cash on Delivery is currently the only available payment method.</p></div></section></div></div>
-<div id="success" class="success"><h2>Order Received</h2><p id="successText"></p><a class="return" href="profile.html" style="margin:6px">VIEW MY ORDERS</a><a class="return" href="index.html" style="margin:6px">RETURN TO LUNÉRA</a></div>
+<div id="success" class="success"><h2>Order Received</h2><p id="successText"></p><a class="return" href="profile.html" style="margin:6px">VIEW MY ORDERS</a><a class="return" href="index.html" style="margin:6px">RETURN TO MEA</a></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -302,9 +302,9 @@ function parsePrice(v){const n=Number(String(v??"0").replace(/[^0-9.-]/g,""));re
 function money(v){return "₹"+parsePrice(v).toLocaleString("en-IN",{maximumFractionDigits:2})}
 function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
 function showError(t){errorEl.textContent=t;errorEl.style.display="block"}function clearError(){errorEl.textContent="";errorEl.style.display="none"}
-function render(){if(!cart.length){orderEl.innerHTML='<div style="padding:40px 10px;text-align:center;font-size:10px">YOUR BAG IS EMPTY<br><br><a href="product.html">DISCOVER LUNÉRA</a></div>';form.querySelector("button").disabled=true;form.querySelector("button").textContent="YOUR BAG IS EMPTY";return}
-total=0;orderEl.innerHTML=cart.map(i=>{const q=Math.max(1,Math.min(20,Math.floor(Number(i.quantity)||1))),amount=parsePrice(i.price)*q;total+=amount;return `<div class="order-row"><span>${esc(i.name||"LUNÉRA item")}${i.size?" — "+esc(i.size):""}${i.color?" · "+esc(i.color):""} × ${q}</span><span>${money(amount)}</span></div>`}).join("")+`<div class="order-row total"><strong>TOTAL</strong><strong>${money(total)}</strong></div>`}
-async function sendEmail(o){if(!window.emailjs)throw Error("EmailJS did not load");const addr=[o.customer.address,o.customer.city,o.customer.state,o.customer.pin].filter(Boolean).join(", "),details=o.items.map(i=>`${i.name||"LUNÉRA item"}${i.size?" / Size: "+i.size:""}${i.color?" / Colour: "+i.color:""} × ${i.quantity} — ${money(parsePrice(i.price)*i.quantity)}`).join("\n");await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{order_id:o.id,customer_name:o.customer.name,customer_phone:o.customer.phone,customer_email:o.customer.email||"Not provided",delivery_address:addr,order_details:details,order_total:money(o.total),customer_notes:o.customer.notes||"None"},{publicKey:EMAILJS_PUBLIC_KEY})}
+function render(){if(!cart.length){orderEl.innerHTML='<div style="padding:40px 10px;text-align:center;font-size:10px">YOUR BAG IS EMPTY<br><br><a href="product.html">DISCOVER MEA</a></div>';form.querySelector("button").disabled=true;form.querySelector("button").textContent="YOUR BAG IS EMPTY";return}
+total=0;orderEl.innerHTML=cart.map(i=>{const q=Math.max(1,Math.min(20,Math.floor(Number(i.quantity)||1))),amount=parsePrice(i.price)*q;total+=amount;return `<div class="order-row"><span>${esc(i.name||"MEA item")}${i.size?" — "+esc(i.size):""}${i.color?" · "+esc(i.color):""} × ${q}</span><span>${money(amount)}</span></div>`}).join("")+`<div class="order-row total"><strong>TOTAL</strong><strong>${money(total)}</strong></div>`}
+async function sendEmail(o){if(!window.emailjs)throw Error("EmailJS did not load");const addr=[o.customer.address,o.customer.city,o.customer.state,o.customer.pin].filter(Boolean).join(", "),details=o.items.map(i=>`${i.name||"MEA item"}${i.size?" / Size: "+i.size:""}${i.color?" / Colour: "+i.color:""} × ${i.quantity} — ${money(parsePrice(i.price)*i.quantity)}`).join("\n");await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{order_id:o.id,customer_name:o.customer.name,customer_phone:o.customer.phone,customer_email:o.customer.email||"Not provided",delivery_address:addr,order_details:details,order_total:money(o.total),customer_notes:o.customer.notes||"None"},{publicKey:EMAILJS_PUBLIC_KEY})}
 render();
 window.addEventListener("load",async()=>{try{await window.LuneraCloud.ready;const user=await window.LuneraCloud.currentUser();if(user){if(user.displayName&&!document.getElementById("name").value)document.getElementById("name").value=user.displayName;if(user.email&&!document.getElementById("email").value)document.getElementById("email").value=user.email;document.getElementById("checkoutContent").style.display="block";document.getElementById("authRequired").style.display="none";}else{document.getElementById("checkoutContent").style.display="none";document.getElementById("authRequired").style.display="block";}}catch(e){showError("Account services are unavailable. Please refresh and try again.");}});
 async function completeSuccess(o, successMessage){
@@ -313,8 +313,8 @@ async function completeSuccess(o, successMessage){
  document.getElementById("success").style.display="block";
  document.getElementById("successText").textContent=successMessage;
  const note=document.createElement("p");note.id="emailStatusNote";note.textContent="Sending store notification…";document.getElementById("success").appendChild(note);
- try{await sendEmail(o);note.textContent="Store email notification sent to LUNÉRA."}
- catch(err){note.textContent="Your order was saved, but the email notification did not send. Please contact LUNÉRA to confirm receipt."}
+ try{await sendEmail(o);note.textContent="Store email notification sent to MEA."}
+ catch(err){note.textContent="Your order was saved, but the email notification did not send. Please contact MEA to confirm receipt."}
 }
 form.addEventListener("submit",async e=>{
  e.preventDefault();clearError();
