@@ -2402,50 +2402,90 @@ header.mea-elevated-tone .logo *{transition:color .35s ease,background-color .35
 })();
 </script>
 <style id="mea-navigation-restored-final">
-/* Restore the centred MEA navigation layout; one consistent bar on the homepage. */
+/* Single authoritative homepage navigation layout */
 body>header.mea-editorial-header{
- position:sticky!important;top:0!important;left:auto!important;right:auto!important;
- width:100%!important;max-width:none!important;height:76px!important;min-height:76px!important;
- margin:0!important;padding:0 clamp(18px,4vw,64px)!important;transform:none!important;
- display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;
- gap:20px!important;border:0!important;border-bottom:1px solid rgba(41,33,30,.12)!important;
- border-radius:0!important;background:rgba(242,237,228,.97)!important;color:#29211E!important;
- box-shadow:0 5px 22px rgba(41,33,30,.07)!important;
- -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
- transition:background .4s ease,color .4s ease,box-shadow .4s ease!important;
+  position:sticky!important;top:12px!important;z-index:1200!important;
+  box-sizing:border-box!important;width:calc(100% - 40px)!important;max-width:1440px!important;
+  height:70px!important;min-height:70px!important;margin:12px auto 0!important;
+  padding:0 clamp(16px,3vw,48px)!important;display:grid!important;
+  grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:16px!important;
+  transform:none!important;border:1px solid rgba(45,35,31,.13)!important;border-radius:3px!important;
+  background:rgba(244,240,233,.97)!important;color:#29211e!important;
+  box-shadow:0 8px 30px rgba(35,27,24,.10)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(135%)!important;backdrop-filter:blur(20px) saturate(135%)!important;
+  transition:background .3s ease,color .3s ease,box-shadow .3s ease!important;
 }
-body>header.mea-editorial-header>.logo{grid-column:2!important;grid-row:1!important;position:relative!important;z-index:2!important;color:#29211E!important}
-body>header.mea-editorial-header>nav{grid-column:1/-1!important;grid-row:1!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:0!important;pointer-events:none!important}
-body>header.mea-editorial-header .mea-nav-left,body>header.mea-editorial-header .mea-nav-right{display:flex!important;align-items:center!important;gap:clamp(12px,2.3vw,32px)!important;pointer-events:auto!important}
-body>header.mea-editorial-header .mea-nav-left>a,body>header.mea-editorial-header .mea-nav-left .collection-menu>button{color:#29211E!important;background:transparent!important;border:0!important;font:500 9px/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;white-space:nowrap!important}
-body>header.mea-editorial-header .mea-nav-right .mea-icon-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:32px!important;height:32px!important;min-width:32px!important;color:#29211E!important;background:transparent!important;border:1px solid transparent!important}
-body>header.mea-editorial-header .mea-nav-right .mea-icon-link svg{width:19px!important;height:19px!important;stroke:currentColor!important;fill:none!important}
-body>header.mea-editorial-header .bag-count{background:#800020!important;color:#fff!important}
-body>header.mea-editorial-header.mea-nav-scrolled{background:rgba(242,237,228,.98)!important;color:#29211E!important;box-shadow:0 7px 24px rgba(41,33,30,.09)!important}
-body>header.mea-editorial-header.mea-nav-scrolled .logo,
-body>header.mea-editorial-header.mea-nav-scrolled .logo *,
-body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-left>a,
-body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-left .collection-menu>button,
-body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-right .mea-icon-link{color:#29211E!important}
-body>header.mea-editorial-header.mea-elevated-tone{background:rgba(255,255,255,.97)!important;color:#000!important;border-bottom-color:rgba(0,0,0,.13)!important}
+body>header.mea-editorial-header>.logo{
+  grid-column:2!important;grid-row:1!important;position:relative!important;z-index:3!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;color:#29211e!important;white-space:nowrap!important;text-align:center!important;
+}
+body>header.mea-editorial-header>nav{
+  grid-column:1/-1!important;grid-row:1!important;position:relative!important;z-index:2!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+  pointer-events:none!important;
+}
+body>header.mea-editorial-header .mea-nav-left,
+body>header.mea-editorial-header .mea-nav-right{
+  display:flex!important;align-items:center!important;gap:clamp(12px,2vw,30px)!important;
+  min-width:0!important;pointer-events:auto!important;
+}
+body>header.mea-editorial-header .mea-nav-left>a,
+body>header.mea-editorial-header .mea-nav-left .collection-menu>button{
+  display:inline-flex!important;align-items:center!important;padding:10px 0!important;
+  border:0!important;background:transparent!important;color:#29211e!important;
+  font:500 9px/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:.13em!important;
+  text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important;
+}
+body>header.mea-editorial-header .mea-nav-right .mea-icon-link{
+  position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:32px!important;height:32px!important;min-width:32px!important;padding:5px!important;
+  border:0!important;background:transparent!important;color:#29211e!important;text-decoration:none!important;
+}
+body>header.mea-editorial-header .mea-nav-right .mea-icon-link svg{
+  display:block!important;width:19px!important;height:19px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.45!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+body>header.mea-editorial-header .bag-count{
+  position:absolute!important;top:-2px!important;right:-4px!important;min-width:15px!important;height:15px!important;
+  padding:0 3px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  background:#800020!important;color:#fff!important;font:500 8px/1 Montserrat,Arial,sans-serif!important;
+}
+body>header.mea-editorial-header.mea-nav-scrolled{
+  background:rgba(244,240,233,.985)!important;box-shadow:0 9px 30px rgba(35,27,24,.13)!important;
+}
+body>header.mea-editorial-header.mea-elevated-tone{
+  background:rgba(255,255,255,.98)!important;color:#000!important;border-color:rgba(0,0,0,.12)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.09)!important;
+}
 body>header.mea-editorial-header.mea-elevated-tone .logo,
 body>header.mea-editorial-header.mea-elevated-tone .logo *,
 body>header.mea-editorial-header.mea-elevated-tone .mea-nav-left>a,
 body>header.mea-editorial-header.mea-elevated-tone .mea-nav-left .collection-menu>button,
 body>header.mea-editorial-header.mea-elevated-tone .mea-nav-right .mea-icon-link{color:#000!important}
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-right svg,
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-right svg *{stroke:#000!important}
 body>header.mea-editorial-header.mea-elevated-tone .bag-count{background:#800020!important;color:#fff!important}
+body>header.mea-editorial-header .collection-dropdown{z-index:1300!important}
 @media(max-width:700px){
- body>header.mea-editorial-header{height:66px!important;min-height:66px!important;padding:0 12px!important;gap:8px!important}
- body>header.mea-editorial-header .mea-nav-left,body>header.mea-editorial-header .mea-nav-right{gap:clamp(7px,2vw,13px)!important}
- body>header.mea-editorial-header .mea-nav-left>a,body>header.mea-editorial-header .mea-nav-left .collection-menu>button{font-size:7px!important;letter-spacing:.06em!important}
- body>header.mea-editorial-header>.logo .mea-wordmark{font-size:23px!important}
- body>header.mea-editorial-header>.logo .mea-submark{font-size:6px!important}
- body>header.mea-editorial-header .mea-nav-right .mea-icon-link{width:27px!important;height:27px!important;min-width:27px!important}
+  body>header.mea-editorial-header{top:7px!important;width:calc(100% - 16px)!important;height:62px!important;min-height:62px!important;margin-top:7px!important;padding:0 10px!important;gap:6px!important}
+  body>header.mea-editorial-header .mea-nav-left,
+  body>header.mea-editorial-header .mea-nav-right{gap:clamp(7px,1.8vw,13px)!important}
+  body>header.mea-editorial-header .mea-nav-left>a,
+  body>header.mea-editorial-header .mea-nav-left .collection-menu>button{font-size:7px!important;letter-spacing:.045em!important}
+  body>header.mea-editorial-header>.logo .mea-wordmark{font-size:22px!important;letter-spacing:2px!important}
+  body>header.mea-editorial-header>.logo .mea-submark{font-size:5.5px!important;letter-spacing:1.5px!important}
+  body>header.mea-editorial-header .mea-nav-right .mea-icon-link{width:25px!important;height:28px!important;min-width:25px!important;padding:3px!important}
+  body>header.mea-editorial-header .mea-nav-right .mea-icon-link svg{width:17px!important;height:17px!important}
 }
 @media(max-width:380px){
- body>header.mea-editorial-header .mea-nav-left,body>header.mea-editorial-header .mea-nav-right{gap:6px!important}
- body>header.mea-editorial-header .mea-nav-left>a,body>header.mea-editorial-header .mea-nav-left .collection-menu>button{font-size:6px!important;letter-spacing:0!important}
- body>header.mea-editorial-header>.logo .mea-wordmark{font-size:20px!important}
+  body>header.mea-editorial-header{padding:0 7px!important}
+  body>header.mea-editorial-header .mea-nav-left,
+  body>header.mea-editorial-header .mea-nav-right{gap:5px!important}
+  body>header.mea-editorial-header .mea-nav-left>a,
+  body>header.mea-editorial-header .mea-nav-left .collection-menu>button{font-size:6px!important;letter-spacing:0!important}
+  body>header.mea-editorial-header>.logo .mea-wordmark{font-size:19px!important}
 }
 </style>
 </body>
