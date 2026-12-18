@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="mea-font-boot">document.documentElement.classList.add("mea-fonts-pending");</script>
+<style id="mea-font-anti-flash">html.mea-fonts-pending body{visibility:hidden}html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
+
 <title>Terms & Conditions | MEA</title>
 <meta name="description" content="Terms and conditions for shopping with MEA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ffffff;color:#151212;font:13px/1.9 Montserrat,Arial,sans-serif}.top{padding:26px 6%;border-bottom:1px solid #ddd6cc;display:flex;justify-content:space-between;align-items:center}.brand{font:500 25px 'Bodoni Moda',serif;letter-spacing:5px;color:#151212;text-decoration:none}.top a:last-child{color:#111111;text-decoration:none;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.wrap{max-width:850px;margin:75px auto;padding:0 28px 90px}h1{font:400 clamp(38px,6vw,58px)/1.2 'Bodoni Moda',serif;margin:0 0 12px}h2{font:500 19px 'Bodoni Moda',serif;margin:30px 0 8px}.sub{font:italic 20px 'Cormorant Garamond',serif;color:#71695f;margin-bottom:38px}p,li{color:#514b45}a{color:#111111}.foot{border-top:1px solid #ddd6cc;padding:22px 6%;font-size:9px;letter-spacing:1.5px;color:#71695f}
 
@@ -126,7 +129,7 @@ header .collection-dropdown{z-index:1002}
 }
 @media(prefers-reduced-motion:reduce){header{transition:none!important}}
 </style>
-<style id="mea-wordmark-font-lock">@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@500&display=block');html{font-synthesis:none}.logo .mea-wordmark,.brand .mea-wordmark,.footer-brand .mea-wordmark{font-family:"Bodoni Moda",Georgia,serif!important;font-optical-sizing:auto!important;font-size:1em!important;font-style:normal!important;font-weight:500!important;letter-spacing:.12em!important;line-height:1!important;font-synthesis:none!important}.logo .mea-submark,.brand .mea-submark,.footer-brand .mea-submark{font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important}@media(max-width:560px){.logo .mea-wordmark{font-size:1em!important}.logo .mea-submark{font-size:7px!important}}</style><style id="mea-fullbleed-nav-v2">
+<style id="mea-wordmark-font-lock">html{font-synthesis:none}.logo .mea-wordmark,.brand .mea-wordmark,.footer-brand .mea-wordmark{font-family:"Bodoni Moda",Georgia,serif!important;font-optical-sizing:auto!important;font-size:1em!important;font-style:normal!important;font-weight:500!important;letter-spacing:.12em!important;line-height:1!important;font-synthesis:none!important}.logo .mea-submark,.brand .mea-submark,.footer-brand .mea-submark{font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important}@media(max-width:560px){.logo .mea-wordmark{font-size:1em!important}.logo .mea-submark{font-size:7px!important}}</style><style id="mea-fullbleed-nav-v2">
 :root{--mea-nav-dark:#080808;--mea-nav-light:#fff}
 html{scroll-padding-top:76px}
 body{padding-top:70px!important}
@@ -208,6 +211,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--ea-accent)!important;
 button:hover,.btn:hover{background:var(--ea-accent)!important;border-color:var(--ea-accent)!important}
 ::selection{background:var(--ea-accent)!important;color:#fff!important}
 </style><script>(()=>{document.documentElement.classList.add('ea-atelier')})();</script>
+
+<script id="mea-font-ready">(function(){var root=document.documentElement,done=false;function reveal(){if(done)return;done=true;root.classList.remove("mea-fonts-pending");root.classList.add("mea-fonts-ready")}var fallback=setTimeout(reveal,4000);try{if(document.fonts&&document.fonts.ready){Promise.all([document.fonts.load('400 16px "Bodoni Moda"'),document.fonts.load('400 16px "Cormorant Garamond"'),document.fonts.load('400 16px "Montserrat"'),document.fonts.ready]).then(function(){clearTimeout(fallback);reveal()},function(){clearTimeout(fallback);reveal()})}else{reveal()}}catch(e){clearTimeout(fallback);reveal()}})();</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MÉA</span><small class="mea-submark">BY MOSHIM</small></a><a href="index.html">Back to Home</a></header>
