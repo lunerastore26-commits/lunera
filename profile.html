@@ -7,20 +7,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f4ef;color:#151212;font-family:Montserrat,sans-serif}
+body{margin:0;background:#ffffff;color:#151212;font-family:Montserrat,sans-serif}
 header{min-height:82px;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4ded5}
-.logo{font:500 27px "Bodoni Moda",serif;letter-spacing:5px;color:#17352b;text-decoration:none}
-header a:last-child{font-size:10px;letter-spacing:1.3px;color:#17352b;text-decoration:none}
+.logo{font:500 27px "Bodoni Moda",serif;letter-spacing:5px;color:#111111;text-decoration:none}
+header a:last-child{font-size:10px;letter-spacing:1.3px;color:#111111;text-decoration:none}
 main{width:min(980px,calc(100% - 32px));margin:54px auto}
 h1{font:400 42px "Bodoni Moda",serif;margin:0 0 8px}
 .muted{color:#716a62;font-size:12px;line-height:1.8}
 .account{margin:28px 0;padding:24px;background:#fffdfa;border:1px solid #e9e2d9;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-button{border:1px solid #17352b;background:#17352b;color:white;padding:13px 18px;font:500 10px Montserrat,sans-serif;letter-spacing:1px;cursor:pointer}
+button{border:1px solid #111111;background:#111111;color:white;padding:13px 18px;font:500 10px Montserrat,sans-serif;letter-spacing:1px;cursor:pointer}
 .order{background:#fffdfa;border:1px solid #e9e2d9;padding:22px;margin:14px 0}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .order h3{font:500 22px "Cormorant Garamond",serif;margin:0}
 .items{font-size:12px;line-height:1.9;color:#514b45;margin:12px 0}
-.status{font-size:10px;letter-spacing:1px;color:#17352b;text-transform:uppercase}
+.status{font-size:10px;letter-spacing:1px;color:#111111;text-transform:uppercase}
 .status-pill{display:inline-block;border:1px solid #d8e1da;padding:7px 10px;background:#f4f7f3}
 .status-note{font-size:11px;color:#716a62;margin:0 0 14px}
 #orders>p{padding:14px;background:#fffdfa;border:1px solid #e9e2d9;font-size:12px;line-height:1.7}
@@ -115,16 +115,16 @@ header{
 header .logo,header .brand,header .back,header>a{color:#151212!important}
 header nav a,header nav button,header nav span{color:#151212!important}
 header .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
-header .bag-count{background:#17352b!important;color:#fff!important}
+header .bag-count{background:#111111!important;color:#fff!important}
 header.mea-nav-scrolled{
-  top:8px!important;background:rgba(21,18,18,.97)!important;color:#f7f4ef!important;
+  top:8px!important;background:rgba(21,18,18,.97)!important;color:#ffffff!important;
   border-color:rgba(247,244,239,.16)!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
 }
 header.mea-nav-scrolled .logo,header.mea-nav-scrolled .brand,header.mea-nav-scrolled .back,
 header.mea-nav-scrolled>a,header.mea-nav-scrolled nav a,header.mea-nav-scrolled nav button,
-header.mea-nav-scrolled nav span{color:#f7f4ef!important}
-header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#f7f4ef!important}
-header.mea-nav-scrolled .bag-count{background:#f7f4ef!important;color:#151212!important}
+header.mea-nav-scrolled nav span{color:#ffffff!important}
+header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#ffffff!important}
+header.mea-nav-scrolled .bag-count{background:#ffffff!important;color:#151212!important}
 body#top header{background:rgba(21,18,18,.20)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important}
 body#top header .logo,body#top header nav a,body#top header nav button,body#top header nav span{color:#fff!important}
 body#top header .bag{border-color:rgba(255,255,255,.75)!important;color:#fff!important}
@@ -221,6 +221,15 @@ header nav a,header nav button{font-size:10px!important;letter-spacing:1.4px!imp
 @media(prefers-reduced-motion:reduce){header{transition:none!important}}
 </style>
 <script id="mea-fullbleed-nav-script-v2">(()=>{const h=document.querySelector("body>header");if(!h)return;const update=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>64);update();window.addEventListener("scroll",update,{passive:true});})();</script>
+
+<style id="mea-monochrome-editorial-theme">
+/* Monochrome Editorial Luxury — no green accents */
+:root{--mea-paper:#fff;--mea-porcelain:#f3f3f1;--mea-ink:#111;--mea-silver:#b8b8b5}
+html,body{background-color:var(--mea-paper)}
+button,.button,.btn,.add-btn,.card-btn,.save,.filter-btn.active,.size-btn.active{background-color:var(--mea-ink);border-color:var(--mea-ink);color:#fff}
+button:hover,.button:hover,.btn:hover,.add-btn:hover,.card-btn:hover,.save:hover{background-color:#333;border-color:#333;color:#fff}
+a:focus-visible,button:focus-visible{outline-color:var(--mea-ink)}
+</style>
 </head>
 <body>
 <header><a class="logo" href="index.html" aria-label="MEA by Moshim home"><span class="mea-wordmark">MÉA</span><small class="mea-submark">BY MOSHIM</small></a><a href="index.html">BACK TO STORE</a></header>
