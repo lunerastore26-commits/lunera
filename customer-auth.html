@@ -544,36 +544,35 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 <script id="mea-floating-navigation-script">(()=>{const h=document.querySelector("body>header");if(!h)return;const u=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>48);u();window.addEventListener("scroll",u,{passive:true})})();</script>
 
 
-<style id="mea-home-theme-canonical-v2">
-:root{--mea-paper:#F2EDE4;--mea-paper-deep:#E8E0D5;--mea-ink:#29211E;--mea-muted:#817469;--mea-burgundy:#800020;--mea-rose:#B76E79;--mea-line:rgba(41,33,30,.15)}
-html,body{background:var(--mea-paper)!important;color:var(--mea-ink)!important;font-family:"Cormorant Garamond",Georgia,serif!important}
-body{font-size:15px!important;line-height:1.65!important}
-h1,h2,h3,h4,.page-title,.section-title,.logo-text{font-family:"Bodoni Moda",Georgia,serif!important;color:var(--mea-ink)!important;font-weight:500!important;letter-spacing:.015em}
-body>header{position:fixed!important;z-index:9999!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;height:78px!important;min-height:78px!important;margin:0!important;padding:0 clamp(18px,4vw,64px)!important;transform:none!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;background:rgba(8,8,8,.97)!important;color:#fff!important;box-shadow:0 8px 28px rgba(0,0,0,.14)!important;-webkit-backdrop-filter:blur(20px) saturate(135%)!important;backdrop-filter:blur(20px) saturate(135%)!important;transition:background-color .65s ease,color .65s ease,border-color .65s ease,box-shadow .65s ease!important}
-body>header.mea-nav-scrolled{background:rgba(255,255,255,.96)!important;color:var(--mea-ink)!important;border-color:rgba(41,33,30,.14)!important;box-shadow:0 8px 28px rgba(41,33,30,.09)!important}
-body>header .logo,body>header .brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;text-decoration:none!important;color:#fff!important;white-space:nowrap!important}
-body>header.mea-nav-scrolled .logo,body>header.mea-nav-scrolled .brand{color:var(--mea-ink)!important}
-body>header .mea-wordmark,body>header .logo-text{font-family:"Bodoni Moda",Georgia,serif!important;font-size:28px!important;line-height:1!important;letter-spacing:3px!important;color:inherit!important}
-body>header .mea-submark{font:500 6px/1.5 Montserrat,Arial,sans-serif!important;letter-spacing:2px!important;color:inherit!important}
-body>header nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(12px,2vw,28px)!important}
-body>header nav a,body>header nav button,body>header>a:not(.logo):not(.brand){color:#fff!important;background:transparent!important;border:0!important;font:500 9px/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase!important;text-decoration:none!important;transition:color .65s ease,opacity .3s ease!important}
-body>header.mea-nav-scrolled nav a,body>header.mea-nav-scrolled nav button,body>header.mea-nav-scrolled>a:not(.logo):not(.brand){color:var(--mea-ink)!important}
-body>header .bag-count{background:#fff!important;color:#080808!important;border:1px solid #fff!important;transition:all .65s ease!important}
-body>header.mea-nav-scrolled .bag-count{background:#080808!important;color:#fff!important;border-color:#080808!important}
-body#top{padding-top:98px!important}body:not(#top){padding-top:98px!important}
-button,.button,[type=button],[type=submit],.btn{background:var(--mea-ink)!important;color:#fff!important;border:1px solid var(--mea-ink)!important;border-radius:0!important;box-shadow:none!important;font-family:Montserrat,Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;transition:background .25s ease,color .25s ease,border-color .25s ease!important}
-button:hover,.button:hover,[type=button]:hover,[type=submit]:hover,.btn:hover{background:var(--mea-burgundy)!important;border-color:var(--mea-burgundy)!important;color:#fff!important}
-input,select,textarea{background:#fff!important;color:var(--mea-ink)!important;border:1px solid rgba(41,33,30,.22)!important;border-radius:0!important;font-family:Montserrat,Arial,sans-serif!important;box-shadow:none!important}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--mea-burgundy)!important;border-color:var(--mea-burgundy)!important}
-.card,.panel,.content-card,.auth-card,.checkout-card,.summary-card,.policy-card,.profile-card,.product-info,.product-details{background:rgba(255,255,255,.72)!important;border-color:var(--mea-line)!important;box-shadow:0 8px 28px rgba(41,33,30,.045)!important;border-radius:0!important}
-hr{border-color:var(--mea-line)!important}
-body>footer,body>footer#contact,footer#contact{background:#000!important;color:#f2ede4!important;border-color:#000!important}
-body>footer *,body>footer#contact *,footer#contact *{color:#f2ede4!important}
-body>footer a:hover,footer#contact a:hover{color:var(--mea-rose)!important}
-@media(max-width:700px){body>header{height:66px!important;min-height:66px!important;padding:0 12px!important;gap:8px!important}body>header nav{gap:clamp(7px,1.8vw,13px)!important;flex-wrap:wrap!important}body>header nav a,body>header nav button,body>header>a:not(.logo):not(.brand){font-size:7px!important;letter-spacing:.045em!important}body>header .mea-wordmark,body>header .logo-text{font-size:22px!important;letter-spacing:2px!important}body>header .mea-submark{font-size:5.5px!important;letter-spacing:1.5px!important}body#top,body:not(#top){padding-top:82px!important}}
+
+<style id="mea-locked-editorial-theme-v3">
+:root{--mea-paper:#F2EDE4;--mea-paper-deep:#E8E0D5;--mea-ink:#29211E;--mea-muted:#817469;--mea-mushroom:#A58E7B;--mea-line:rgba(41,33,30,.15)}
+html{background:var(--mea-paper)!important;scroll-padding-top:105px}
+body{background:var(--mea-paper)!important;color:var(--mea-ink)!important;font-family:"Cormorant Garamond",Georgia,serif!important}
+h1,h2,h3,h4,.page-title,.section-title,.page-heading h1{font-family:"Bodoni Moda",Georgia,serif!important;color:var(--mea-ink)}
+p,li,.description,.detail-text,.muted,.sub{font-family:"Cormorant Garamond",Georgia,serif}
+body>header{position:fixed!important;z-index:1200!important;top:12px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100% - 32px)!important;max-width:1480px!important;min-height:68px!important;height:68px!important;margin:0!important;padding:0 clamp(16px,3vw,44px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;border:1px solid var(--mea-line)!important;border-radius:3px!important;background:rgba(242,237,228,.96)!important;color:var(--mea-ink)!important;box-shadow:0 8px 30px rgba(41,33,30,.09)!important;backdrop-filter:blur(22px) saturate(135%)!important;-webkit-backdrop-filter:blur(22px) saturate(135%)!important;transition:background .55s ease,color .55s ease,box-shadow .55s ease!important}
+body>header .logo,body>header .brand{color:var(--mea-ink)!important;text-decoration:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
+body>header .mea-wordmark,body>header .logo-text{font:500 28px/1 "Bodoni Moda",Georgia,serif!important;letter-spacing:.13em!important;color:inherit!important}
+body>header .mea-submark{font:500 7px/1.5 Montserrat,Arial,sans-serif!important;letter-spacing:.25em!important;color:var(--mea-muted)!important}
+body>header nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(12px,2vw,28px)!important;min-width:0!important}
+body>header nav a,body>header nav button,body>header>.back,body>header>a:not(.logo):not(.brand){position:relative!important;color:var(--mea-ink)!important;background:transparent!important;border:0!important;text-decoration:none!important;font:500 9px/1.4 Montserrat,Arial,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase!important;white-space:nowrap!important}
+body>header nav a:after,body>header nav button:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--mea-mushroom);transition:right .3s ease}
+body>header nav a:hover:after,body>header nav button:hover:after{right:0}
+body>header.mea-nav-scrolled{background:rgba(41,33,30,.97)!important;color:var(--mea-paper)!important;border-color:rgba(215,197,181,.22)!important;box-shadow:0 9px 30px rgba(22,16,14,.17)!important}
+body>header.mea-nav-scrolled .logo,body>header.mea-nav-scrolled .brand,body>header.mea-nav-scrolled .brand *,body>header.mea-nav-scrolled .logo *,body>header.mea-nav-scrolled nav a,body>header.mea-nav-scrolled nav button,body>header.mea-nav-scrolled>.back,body>header.mea-nav-scrolled>a:not(.logo):not(.brand){color:var(--mea-paper)!important}
+body>header .bag-count{background:var(--mea-mushroom)!important;color:#fff!important}
+body>header.mea-nav-scrolled .bag-count{background:var(--mea-champagne,#D7C5B5)!important;color:var(--mea-ink)!important}
+body{padding-top:112px!important}
+button,.button,.btn,.primary,.add-btn,[type=submit]{font-family:Montserrat,Arial,sans-serif!important;transition:transform .35s ease,background .35s ease,color .35s ease!important}
+button:hover,.button:hover,.btn:hover,.primary:hover,.add-btn:hover{transform:translateY(-2px)}
+input,select,textarea{font-family:Montserrat,Arial,sans-serif!important}
+footer,body>footer{background:#080808!important;color:#F2EDE4!important}
+footer *{color:#F2EDE4}
+@media(max-width:700px){body>header{top:7px!important;width:calc(100% - 14px)!important;height:60px!important;min-height:60px!important;padding:0 10px!important;gap:8px!important}body>header nav{gap:9px!important;flex-wrap:wrap!important}body>header nav a,body>header nav button{font-size:7px!important;letter-spacing:.04em!important}body>header .mea-wordmark,body>header .logo-text{font-size:22px!important}body{padding-top:82px!important}}
 @media(prefers-reduced-motion:reduce){body>header,body>header *{transition:none!important}}
 </style>
-<script id="mea-home-theme-navbar-scroll-v2">(()=>{const h=document.querySelector('body>header');if(!h)return;let busy=false;const update=()=>{h.classList.toggle('mea-nav-scrolled',(window.scrollY||document.documentElement.scrollTop||0)>48);busy=false};const onScroll=()=>{if(!busy){busy=true;requestAnimationFrame(update)}};update();window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true})})();</script>
+<script id="mea-locked-editorial-nav-v3">(()=>{const h=document.querySelector('body>header');if(!h)return;let raf=false;const sync=()=>{h.classList.toggle('mea-nav-scrolled',(window.scrollY||document.documentElement.scrollTop||0)>55);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(sync)}};sync();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true)})();</script>
 </body>
 </html>
 
