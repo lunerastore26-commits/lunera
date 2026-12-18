@@ -2524,3 +2524,28 @@ html body>header.mea-editorial-header.mea-founder-active .bag-count{
 <script id="mea-founder-nav-grey-offwhite-script">
 (()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('section.statement');if(!h||!s)return;let raf=false;const update=()=>{const edge=h.getBoundingClientRect().bottom+2,r=s.getBoundingClientRect(),active=r.top<=edge&&r.bottom>edge;h.classList.toggle('mea-founder-active',active);if(active){h.style.setProperty('background-color','#77736f','important');h.style.setProperty('color','#f3f0ea','important');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.setProperty('color','#f3f0ea','important'));const b=h.querySelector('.bag');if(b)b.style.setProperty('border-color','rgba(243,240,234,.8)','important')}else{h.style.removeProperty('background-color');h.style.removeProperty('color');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.removeProperty('color'));const b=h.querySelector('.bag');if(b)b.style.removeProperty('border-color')}raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window)new ResizeObserver(tick).observe(s)})();
 </script>
+
+
+<style id="mea-restore-founder-navbar-original">
+html body>header.mea-editorial-header.mea-founder-active{
+ background:rgba(255,255,255,.82)!important;
+ background-color:rgba(255,255,255,.82)!important;
+ color:#29211e!important;
+ border-color:rgba(41,33,30,.16)!important;
+}
+html body>header.mea-editorial-header.mea-founder-active .logo,
+html body>header.mea-editorial-header.mea-founder-active .logo *,
+html body>header.mea-editorial-header.mea-founder-active nav a,
+html body>header.mea-editorial-header.mea-founder-active nav button,
+html body>header.mea-editorial-header.mea-founder-active .bag-count{
+ color:#29211e!important;
+}
+html body>header.mea-editorial-header.mea-founder-active .logo .mea-submark{color:rgba(41,33,30,.66)!important}
+html body>header.mea-editorial-header.mea-founder-active nav a:after,
+html body>header.mea-editorial-header.mea-founder-active nav button:after{background:#29211e!important}
+html body>header.mea-editorial-header.mea-founder-active .bag{border-color:rgba(41,33,30,.3)!important}
+html body>header.mea-editorial-header.mea-founder-active .bag-count{background:transparent!important;border:1px solid #29211e!important}
+</style>
+<script id="mea-restore-founder-navbar-original-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('section.statement');if(!h||!s)return;let raf=false;const update=()=>{const edge=h.getBoundingClientRect().bottom+2,r=s.getBoundingClientRect(),active=r.top<=edge&&r.bottom>edge;h.classList.toggle('mea-founder-active',active);if(active){h.style.setProperty('background-color','rgba(255,255,255,.82)','important');h.style.setProperty('color','#29211e','important');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.setProperty('color','#29211e','important'));const b=h.querySelector('.bag');if(b)b.style.setProperty('border-color','rgba(41,33,30,.3)','important')}else{h.style.removeProperty('background-color');h.style.removeProperty('color');h.querySelectorAll('.logo,.logo *,nav a,nav button,.bag-count').forEach(e=>e.style.removeProperty('color'));const b=h.querySelector('.bag');if(b)b.style.removeProperty('border-color')}raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window)new ResizeObserver(tick).observe(s)})();
+</script>
