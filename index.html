@@ -2227,5 +2227,21 @@ let raf=false;const update=()=>{const y=Math.min(innerHeight-1,Math.max(0,h.getB
 const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('IntersectionObserver'in window){const io=new IntersectionObserver(tick,{threshold:[0,.1,.5,1]});document.querySelectorAll('body>section,body>footer').forEach(e=>io.observe(e))}
 })();
 </script>
+
+<style id="mea-different-kind-burgundy-motion-v1">
+#about .lunera-intro-kicker,#about h2,#about h2 em,#about .lunera-intro-copy,#about .lunera-intro-link,#about .lunera-intro-link span{color:#800020!important}
+#about .lunera-intro-kicker,#about h2,#about .lunera-intro-copy,#about .lunera-intro-link{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+#about.mea-burgundy-revealed .lunera-intro-kicker{opacity:1;transform:none;transition-delay:.05s}
+#about.mea-burgundy-revealed h2{opacity:1;transform:none;transition-delay:.18s}
+#about.mea-burgundy-revealed .lunera-intro-copy{opacity:1;transform:none;transition-delay:.32s}
+#about.mea-burgundy-revealed .lunera-intro-link{opacity:1;transform:none;transition-delay:.46s}
+#about .lunera-intro-link{display:inline-block;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),letter-spacing .3s ease}
+#about .lunera-intro-link:hover{letter-spacing:.18em}
+@media(prefers-reduced-motion:reduce){#about .lunera-intro-kicker,#about h2,#about .lunera-intro-copy,#about .lunera-intro-link{opacity:1;transform:none;transition:none}}
+</style>
+<script id="mea-different-kind-burgundy-motion-script-v1">
+(()=>{const section=document.getElementById('about');if(!section)return;const reveal=()=>section.classList.add('mea-burgundy-revealed');if(!('IntersectionObserver'in window)){reveal();return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){reveal();observer.disconnect()}},{threshold:.18});observer.observe(section)})();
+</script>
+
 </body>
 </html>
