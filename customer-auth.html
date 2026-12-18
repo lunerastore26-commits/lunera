@@ -274,7 +274,17 @@ hr{border:0;border-top:1px solid var(--ea-line)}
 body:not(.ea-ready) .page,body:not(.ea-ready) .container,body:not(.ea-ready) .wrap,body:not(.ea-ready) main{animation:ea-rise .85s cubic-bezier(.2,.7,.2,1) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:760px){body{font-size:15px}header{padding-left:5%!important;padding-right:5%!important}nav{gap:12px!important}nav a{font-size:8px!important;letter-spacing:.1em!important}.page,.container,.wrap{padding-left:5%!important;padding-right:5%!important}.form-box,.order-box{padding:20px!important}}
-\n</style>\n<script>
+\n
+/* Refined burgundy accents — used sparingly for a calm atelier finish */
+:root{--ea-accent:#713943;--ea-accent-soft:#eadde0;--ea-accent-line:rgba(113,57,67,.34)}
+a:hover,nav a:hover{color:var(--ea-accent)!important}
+.eyebrow,.category,.page-heading .eyebrow{color:var(--ea-accent)!important}
+input:focus,textarea:focus,select:focus{border-color:var(--ea-accent)!important;box-shadow:0 0 0 1px var(--ea-accent)!important}
+button:hover,.btn:hover,.return:hover{background:var(--ea-accent)!important;border-color:var(--ea-accent)!important}
+::selection{background:var(--ea-accent)!important;color:#fff!important}
+.bag-count{background:var(--ea-accent)!important}
+.status,.status-pill{color:var(--ea-accent)!important;border-color:var(--ea-accent-line)!important}
+</style>\n<script>
 (()=>{document.documentElement.classList.add('ea-atelier');const ready=()=>document.body&&document.body.classList.add('ea-ready');if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();})();
 </script>\n</head>
 <body>
