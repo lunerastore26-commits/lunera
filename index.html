@@ -1420,6 +1420,19 @@ Discover MEA
 
 
 
+<section class="mea-elevated-section" id="meaElevated">
+  <div class="mea-elevated-head">
+    <p class="mea-elevated-kicker">THE MEA EDIT</p>
+    <h2>ESSENTIAL, <span>elevated</span></h2>
+    <p class="mea-elevated-sub">Everyday pieces. A little more considered.</p>
+  </div>
+  <div class="mea-elevated-filters" id="meaElevatedFilters" aria-label="Filter pieces"></div>
+  <div class="mea-elevated-window">
+    <div class="mea-elevated-track" id="meaElevatedTrack" aria-live="polite"></div>
+  </div>
+  <div class="mea-elevated-bottom"><a href="product.html">VIEW ALL PIECES <span>↗</span></a></div>
+</section>
+
 <section class="collection" id="collection">
 
 <div class="section-heading">
@@ -2132,6 +2145,32 @@ header.mea-editorial-header #manageLink,header.mea-editorial-header #customerVie
  document.addEventListener('mea:bag-updated',render);
 })();
 </script>
+
+<script id="mea-essential-elevated-script-v1">
+(()=>{
+ const root=document.getElementById('meaElevated');if(!root)return;
+ const filters=root.querySelector('#meaElevatedFilters'),track=root.querySelector('#meaElevatedTrack');
+ let activeCategory='',index=0,timer=null,products=[];
+ const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(_){return fallback}};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=v=>{const n=Number(String(v??0).replace(/[^0-9.]/g,''));return Number.isFinite(n)?'₹'+n.toLocaleString('en-IN'):'₹'+esc(v)};
+ const photo=p=>[p.image,...(Array.isArray(p.images)?p.images:[]),...(Array.isArray(p.colorVariants)?p.colorVariants.map(v=>v&&v.image):[])].map(x=>String(x||'').trim()).find(Boolean)||'';
+ const cats=()=>{const saved=read('luneraCategories',[]);const from=products.map(p=>String(p.category||'').trim()).filter(Boolean);return [...new Set([...saved,...from])];};
+ function visible(){return activeCategory?products.filter(p=>String(p.category||'').toLowerCase()===activeCategory.toLowerCase()):products}
+ function renderFilters(){const names=['All Pieces',...cats()];filters.innerHTML=names.map((c,i)=>'<button type="button" class="mea-elevated-filter '+((!activeCategory&&i===0)||activeCategory===c?'is-active':'')+'" data-mea-filter="'+(i===0?'':esc(c))+'">'+esc(c)+'</button>').join('');}
+ function renderCards(){const list=visible();index=0;if(!list.length){track.style.transform='none';track.innerHTML='<div class="mea-elevated-empty">New pieces are on their way. Please check back soon.</div>';return}
+ track.innerHTML=list.map(p=>{const image=photo(p);const id=esc(p.id);return '<article class="mea-elevated-card"><a href="product.html?product='+encodeURIComponent(String(p.id))+'" aria-label="View '+esc(p.name)+' details"><img class="mea-elevated-image" src="'+esc(image)+'" alt="'+esc(p.name)+'" loading="lazy"></a><div class="mea-elevated-actions"><a class="mea-elevated-action" href="product.html?product='+encodeURIComponent(String(p.id))+'">View Details</a><button class="mea-elevated-action" type="button" data-mea-quick="'+id+'">Quick Add</button></div><div class="mea-elevated-info"><div class="mea-elevated-category">'+esc(p.category||'MEA')+'</div><h3 class="mea-elevated-name">'+esc(p.name)+'</h3><div class="mea-elevated-price">'+money(p.price)+'</div></div></article>'}).join('');}
+ function resetTimer(){if(timer)clearInterval(timer);timer=setInterval(advance,3000)}
+ function advance(){const cards=[...track.querySelectorAll('.mea-elevated-card')];if(cards.length<2)return;const first=cards[0],gap=parseFloat(getComputedStyle(track).gap)||18,step=first.getBoundingClientRect().width+gap;track.style.transition='transform .75s cubic-bezier(.22,.7,.2,1)';track.style.transform='translateX(-'+step+'px)';setTimeout(()=>{if(!track.isConnected||!track.firstElementChild)return;track.style.transition='none';track.appendChild(track.firstElementChild);track.style.transform='translateX(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>track.style.transition='transform .75s cubic-bezier(.22,.7,.2,1)'));},780)}
+ function load(){products=read('luneraProducts',[]).filter(p=>p&&p.id!==undefined&&p.name);renderFilters();renderCards();resetTimer();}
+ filters.addEventListener('click',e=>{const b=e.target.closest('[data-mea-filter]');if(!b)return;activeCategory=b.dataset.meaFilter||'';renderFilters();renderCards();resetTimer()});
+ track.addEventListener('click',e=>{const b=e.target.closest('[data-mea-quick]');if(!b)return;const p=products.find(x=>String(x.id)===b.dataset.meaQuick);if(!p)return;const sizes=Array.isArray(p.sizes)?p.sizes.filter(Boolean):String(p.sizes||'').split(',').map(x=>x.trim()).filter(Boolean);const size=sizes[0]||'Standard';const variant=Array.isArray(p.colorVariants)?p.colorVariants[0]||{}:{};let cart=[];try{cart=JSON.parse(localStorage.getItem('luneraCart')||'[]');if(!Array.isArray(cart))cart=[]}catch(_){cart=[]}const color=String(variant.name||''),image=String(variant.image||p.image||'');const existing=cart.find(x=>String(x.id)===String(p.id)&&String(x.size||'')===size&&String(x.color||'')===color);if(existing)existing.quantity=Math.min(20,(Number(existing.quantity)||1)+1);else cart.push({id:p.id,name:String(p.name||''),price:Number(String(p.price||0).replace(/[^0-9.]/g,''))||0,category:String(p.category||''),image,size,color,quantity:1});localStorage.setItem('luneraCart',JSON.stringify(cart));window.dispatchEvent(new Event('storage'));const note=document.createElement('div');note.textContent=(p.name||'Piece')+' added to your bag';note.style.cssText='position:fixed;z-index:10050;left:50%;bottom:24px;transform:translateX(-50%);background:#f7f3ed;color:#080808;padding:13px 20px;font:10px Montserrat,sans-serif;letter-spacing:.08em;box-shadow:0 8px 28px #0005';document.body.appendChild(note);setTimeout(()=>note.remove(),2200)});
+ window.addEventListener('lunera:catalogue-updated',load);window.addEventListener('storage',e=>{if(!e.key||e.key==='luneraProducts'||e.key==='luneraCategories')load()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)clearInterval(timer)}else resetTimer()});
+ load();
+})();
+</script>
+
 </body>
 </html>
 
@@ -2310,3 +2349,36 @@ header.mea-editorial-header .mea-nav-right .mea-icon-link svg{
  window.addEventListener('resize',requestUpdate,{passive:true});
 })();
 </script>
+
+
+<style id="mea-essential-elevated-section-v1">
+.mea-elevated-section{background:#050505!important;color:#f7f3ed!important;padding:clamp(76px,9vw,132px) 0 clamp(62px,7vw,94px);overflow:hidden}
+.mea-elevated-head{text-align:center;padding:0 6% 34px}
+.mea-elevated-kicker{font:500 9px Montserrat,sans-serif!important;letter-spacing:.34em!important;color:#b9aaa0!important;margin:0 0 19px!important}
+.mea-elevated-head h2{font:400 clamp(35px,5.5vw,70px)/1.05 "Bodoni Moda",Georgia,serif!important;letter-spacing:.025em;color:#f7f3ed!important;margin:0}
+.mea-elevated-head h2 span{font:italic 500 1.04em "Cormorant Garamond",Georgia,serif!important;letter-spacing:-.035em;color:#c9a99c!important;text-transform:lowercase}
+.mea-elevated-sub{font:400 13px "Cormorant Garamond",Georgia,serif!important;color:#c9c0b8!important;margin:14px 0 0!important}
+.mea-elevated-filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:0 6%;margin:0 auto 35px}
+.mea-elevated-filter{border:1px solid rgba(247,243,237,.28)!important;background:transparent!important;color:#f7f3ed!important;padding:10px 16px!important;min-height:0!important;font:500 8px Montserrat,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s!important}
+.mea-elevated-filter:hover,.mea-elevated-filter.is-active{background:#f7f3ed!important;color:#080808!important;border-color:#f7f3ed!important;transform:none!important}
+.mea-elevated-window{width:100%;overflow:hidden;padding:5px 0 18px}
+.mea-elevated-track{display:flex;gap:18px;padding:0 6%;will-change:transform;transition:transform .75s cubic-bezier(.22,.7,.2,1)}
+.mea-elevated-card{position:relative;flex:0 0 clamp(220px,25vw,330px);min-width:0;background:#171513;overflow:hidden}
+.mea-elevated-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#201d1a;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.mea-elevated-card:hover .mea-elevated-image{transform:scale(1.045);filter:brightness(.58)}
+.mea-elevated-info{padding:16px 15px 18px}
+.mea-elevated-category{font:8px Montserrat,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#b9aaa0;margin-bottom:8px}
+.mea-elevated-name{font:400 21px/1.2 "Cormorant Garamond",Georgia,serif;color:#f7f3ed;margin:0 0 8px}
+.mea-elevated-price{font:10px Montserrat,sans-serif;letter-spacing:.08em;color:#d5cbc2}
+.mea-elevated-actions{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.mea-elevated-card:hover .mea-elevated-actions,.mea-elevated-card:focus-within .mea-elevated-actions{opacity:1;transform:translateY(0);pointer-events:auto}
+.mea-elevated-action{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border:1px solid #fff!important;background:rgba(0,0,0,.28)!important;color:#fff!important;text-decoration:none;font:500 8px Montserrat,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);transition:background .25s,color .25s}
+.mea-elevated-action:hover{background:#fff!important;color:#080808!important;transform:translateY(-2px)!important}
+.mea-elevated-bottom{text-align:center;padding:16px 6% 0}
+.mea-elevated-bottom a{display:inline-block;color:#f7f3ed;text-decoration:none;border-bottom:1px solid rgba(247,243,237,.55);padding:0 0 9px;font:500 9px Montserrat,sans-serif;letter-spacing:.2em}
+.mea-elevated-bottom a span{margin-left:8px}
+.mea-elevated-empty{padding:30px 6%;text-align:center;color:#d0c5bb;font:16px "Cormorant Garamond",serif}
+@media(max-width:650px){.mea-elevated-section{padding:72px 0 58px}.mea-elevated-filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:0 6% 8px;scrollbar-width:none}.mea-elevated-filters::-webkit-scrollbar{display:none}.mea-elevated-filter{flex:0 0 auto}.mea-elevated-track{gap:12px;padding:0 6%}.mea-elevated-card{flex-basis:72vw;max-width:310px}.mea-elevated-actions{opacity:1;transform:none;pointer-events:auto;inset:auto 0 84px;justify-content:flex-start;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.38))}.mea-elevated-action{min-height:38px;padding:0 10px;font-size:7px!important}.mea-elevated-info{padding:13px}.mea-elevated-name{font-size:19px}}
+@media(hover:none){.mea-elevated-actions{opacity:1;transform:none;pointer-events:auto;inset:auto 0 84px;justify-content:flex-start;background:linear-gradient(transparent,rgba(0,0,0,.38))}}
+@media(prefers-reduced-motion:reduce){.mea-elevated-track,.mea-elevated-card *{transition:none!important}}
+</style>
