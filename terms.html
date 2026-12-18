@@ -200,6 +200,13 @@ a{transition:opacity .35s ease,color .35s ease}a:hover{opacity:.65}
 @keyframes ea-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .wrap{animation:ea-rise .8s cubic-bezier(.2,.7,.2,1) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Refined burgundy accents — used sparingly for a calm atelier finish */
+:root{--ea-accent:#713943;--ea-accent-soft:#eadde0;--ea-accent-line:rgba(113,57,67,.34)}
+a:hover{color:var(--ea-accent)!important}
+input:focus,textarea:focus,select:focus{border-color:var(--ea-accent)!important;box-shadow:0 0 0 1px var(--ea-accent)!important}
+button:hover,.btn:hover{background:var(--ea-accent)!important;border-color:var(--ea-accent)!important}
+::selection{background:var(--ea-accent)!important;color:#fff!important}
 </style><script>(()=>{document.documentElement.classList.add('ea-atelier')})();</script>
 </head>
 <body>
