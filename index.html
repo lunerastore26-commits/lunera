@@ -2270,5 +2270,15 @@ raf=false};
 const tick=()=>{if(!raf){raf=true;requestAnimationFrame(sync)}};sync();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window)new ResizeObserver(tick).observe(s);
 })();
 </script>
+<style id="mea-intro-iphone-burgundy-only">
+html body section#about.intro,
+html body section#about.intro .lunera-intro-kicker,
+html body section#about.intro h2,
+html body section#about.intro h2 em,
+html body section#about.intro .lunera-intro-copy,
+html body section#about.intro .lunera-intro-link,
+html body section#about.intro .lunera-intro-link span{color:#800020!important}
+html body section#about.intro .lunera-intro-link{border-color:#800020!important}
+</style>
 </body>
 </html>
