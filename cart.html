@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="mea-font-boot">document.documentElement.classList.add("mea-fonts-pending");</script>
+<style id="mea-font-anti-flash">html.mea-fonts-pending body{visibility:hidden}html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
+
 
 <title>MEA — Your Bag</title>
 <meta name="description" content="Your MEA shopping bag.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=blocksz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 *{
@@ -696,7 +699,7 @@ header .collection-dropdown{z-index:1002}
 </style>
 
 <style id="mea-wordmark-font-lock">
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@500&display=block');
+
 html{font-synthesis:none}
 .logo .mea-wordmark,.brand .mea-wordmark,.footer-brand .mea-wordmark{
  font-family:"Bodoni Moda",Georgia,serif!important;font-optical-sizing:auto!important;
@@ -859,6 +862,8 @@ header.mea-editorial-header.mea-nav-scrolled{
  backdrop-filter:blur(26px) saturate(155%)!important;
 }
 </style>
+
+<script id="mea-font-ready">(function(){var root=document.documentElement,done=false;function reveal(){if(done)return;done=true;root.classList.remove("mea-fonts-pending");root.classList.add("mea-fonts-ready")}var fallback=setTimeout(reveal,4000);try{if(document.fonts&&document.fonts.ready){Promise.all([document.fonts.load('400 16px "Bodoni Moda"'),document.fonts.load('400 16px "Cormorant Garamond"'),document.fonts.load('400 16px "Montserrat"'),document.fonts.ready]).then(function(){clearTimeout(fallback);reveal()},function(){clearTimeout(fallback);reveal()})}else{reveal()}}catch(e){clearTimeout(fallback);reveal()}})();</script>
 </head>
 
 <body>
