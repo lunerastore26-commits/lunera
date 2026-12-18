@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>LUNÉRA — Management</title>
+<title>MEA — Management</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -67,7 +67,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .small-upload .upload-preview{height:220px}
 .small-upload select[id$="StoryPhotoMode"]{display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:46px;margin:8px 0 14px;padding:13px 14px;background:#faf8f4;color:#151212;border:1px solid #d8d1c7;font:13px "Montserrat",Arial,sans-serif;cursor:pointer}
 
-/* LUNÉRA responsive safeguards — preserves the existing palette, fonts and visual theme */
+/* MEA responsive safeguards — preserves the existing palette, fonts and visual theme */
 img, video, iframe { max-width: 100%; }
 input, textarea, select, button { max-width: 100%; }
 html { -webkit-text-size-adjust: 100%; }
@@ -106,7 +106,7 @@ table { max-width: 100%; }
 }
 
 
-/* LUNÉRA typography system — consistent across every page */
+/* MEA typography system — consistent across every page */
 html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body,button,input,textarea,select{font-family:"Montserrat",Arial,sans-serif}
 h1,h2,h3,h4,.logo,.brand,.footer-brand,.collection-title,.product-name,.page-heading h1,.section-title,.login-box h2{font-family:"Bodoni Moda",Georgia,serif}
@@ -141,7 +141,7 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 .image-editor-actions button{flex:1;min-width:140px}
 @media(max-width:600px){.image-editor-stage{height:52vh;min-height:220px}.image-editor-title{font-size:25px}}
 
-/* LUNÉRA cross-device mobile layout repair */
+/* MEA cross-device mobile layout repair */
 @media (max-width: 760px) {
   *, *::before, *::after { box-sizing: border-box; }
   html, body { width: 100%; max-width: 100%; overflow-x: clip; }
@@ -228,7 +228,7 @@ footer a:hover,.footer a:hover,.foot a:hover{color:#b8b8b5!important}
 <div id="login">
 <div class="login-box">
 <div style="font:9px Montserrat;letter-spacing:4px;color:#9a8157;margin-bottom:12px">THE HOUSE OF</div>
-<h2>LUNÉRA</h2>
+<h2>MEA</h2>
 <p style="font:10px/1.8 Montserrat;color:#6d665d;margin:-12px 0 22px">PRIVATE MANAGEMENT · AUTHORISED ACCESS ONLY</p>
 <input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email" value="lunerastore26@gmail.com">
 <input id="password" type="password" autocomplete="current-password" placeholder="Management password">
@@ -240,17 +240,17 @@ footer a:hover,.footer a:hover,.foot a:hover{color:#b8b8b5!important}
 
 <header>
 <a href="index.html" class="logo">
-<img src="lunera-logo.png" alt="LUNÉRA" onerror="this.style.display='none'">
-<span class="logo-text">LUNÉRA</span>
+<img src="lunera-logo.png" alt="MEA" onerror="this.style.display='none'">
+<span class="logo-text">MEA</span>
 </a>
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="secondary" onclick="window.LuneraCloud && window.LuneraCloud.signOutAdmin()">SIGN OUT</button><a href="index.html" class="back">BACK TO WEBSITE</a></div>
 </header>
 
 <main class="page">
 
-<div class="eyebrow">The House of LUNÉRA</div>
+<div class="eyebrow">The House of MEA</div>
 <h1>Management</h1>
-<p class="intro">Manage the visual identity, categories and product catalogue of LUNÉRA without editing the website code.</p>
+<p class="intro">Manage the visual identity, categories and product catalogue of MEA without editing the website code.</p>
 <div id="adminConnectionStatus" class="admin-connection">WAITING FOR SECURE ADMIN SIGN-IN</div>
 
 <section class="section">
@@ -411,7 +411,7 @@ const defaultHero =
 const defaults = [
 {id:1,name:"The Signature Bra",category:"Bras",price:"1499",sizes:"32B, 34B, 36B, 34C, 36C",image:"https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=1000&q=85",description:"A refined everyday silhouette designed with understated elegance and comfort."},
 {id:2,name:"The Everyday Brief",category:"Panties",price:"699",sizes:"S, M, L, XL",image:"https://images.unsplash.com/photo-1583496661160-fb5886a13d27?auto=format&fit=crop&w=1000&q=85",description:"A clean, effortless essential made for everyday wear."},
-{id:3,name:"The Signature Set",category:"Lingerie Sets",price:"2499",sizes:"S, M, L",image:"https://images.unsplash.com/photo-1617331140180-e826209e1f9c?auto=format&fit=crop&w=1000&q=85",description:"A complete LUNÉRA signature designed to bring refinement to every layer."},
+{id:3,name:"The Signature Set",category:"Lingerie Sets",price:"2499",sizes:"S, M, L",image:"https://images.unsplash.com/photo-1617331140180-e826209e1f9c?auto=format&fit=crop&w=1000&q=85",description:"A complete MEA signature designed to bring refinement to every layer."},
 {id:4,name:"The Soft Form",category:"Nightwear",price:"1299",sizes:"S, M, L",image:"https://images.unsplash.com/photo-1572804013427-4d7ca7268217?auto=format&fit=crop&w=1000&q=85",description:"Soft, relaxed nightwear designed around effortless comfort."},
 {id:5,name:"The Seamless Essential",category:"Essentials",price:"899",sizes:"S, M, L, XL",image:"https://images.unsplash.com/photo-1583743814966-8936f37f4678?auto=format&fit=crop&w=1000&q=85",description:"A minimal essential with a clean silhouette and smooth finish."},
 {id:6,name:"The Evening Set",category:"Lingerie Sets",price:"1899",sizes:"S, M, L",image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85",description:"An elevated set designed for evenings that call for something special."},
@@ -574,7 +574,7 @@ async function resetAdminPassword(){
 
 
 
-const defaultLuneraStory={"eyebrow":"THE PEOPLE BEHIND LUNÉRA","title":"Built on experience. Driven by a new vision.","intro":"LUNÉRA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.","sonuTitle":"Experience that shapes every layer.","sonuBody":"With 30 years of experience in manufacturing bras, panties and lingerie, Moshim Qureshi understands the craft behind intimate apparel—from product construction to the details that matter in everyday wear. That experience became the foundation for a new idea: to take that knowledge beyond manufacturing and build a brand of our own.","adeebTitle":"A new perspective. A shared ambition.","adeebBody":"As a new entrepreneur, Adeeb Qureshi brings fresh ideas, curiosity and the drive to grow LUNÉRA into a distinctive brand. Working alongside Moshim, he is focused on shaping the brand’s identity, reaching customers and building its future—one thoughtful step at a time.","closing":"Different journeys, one shared belief: create intimate essentials with care, confidence and timeless refinement."};
+const defaultLuneraStory={"eyebrow":"THE PEOPLE BEHIND MEA","title":"Built on experience. Driven by a new vision.","intro":"MEA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.","sonuTitle":"Experience that shapes every layer.","sonuBody":"With 30 years of experience in manufacturing bras, panties and lingerie, Moshim Qureshi understands the craft behind intimate apparel—from product construction to the details that matter in everyday wear. That experience became the foundation for a new idea: to take that knowledge beyond manufacturing and build a brand of our own.","adeebTitle":"A new perspective. A shared ambition.","adeebBody":"As a new entrepreneur, Adeeb Qureshi brings fresh ideas, curiosity and the drive to grow MEA into a distinctive brand. Working alongside Moshim, he is focused on shaping the brand’s identity, reaching customers and building its future—one thoughtful step at a time.","closing":"Different journeys, one shared belief: create intimate essentials with care, confidence and timeless refinement."};
 function currentStory(){try{const v=JSON.parse(localStorage.getItem("luneraStory")||"null");if(v&&typeof v==="object"){const x={...defaultLuneraStory,...v};x.sonuBody=String(x.sonuBody||"").replaceAll("Sonu Qureshi","Moshim Qureshi");x.adeebBody=String(x.adeebBody||"").replaceAll("Sonu","Moshim");return x}return {...defaultLuneraStory}}catch(_){return {...defaultLuneraStory}}}
 function fillStoryFields(){const s=currentStory();["sonu","adeeb"].forEach(k=>{const p=document.getElementById(k+"StoryPhotoPreview");if(p&&s[k+"Photo"]){p.src=s[k+"Photo"];p.style.display="block"}});const map={storyEyebrowInput:"eyebrow",storyTitleInput:"title",storyIntroInput:"intro",sonuTitleInput:"sonuTitle",sonuBodyInput:"sonuBody",adeebTitleInput:"adeebTitle",adeebBodyInput:"adeebBody",storyClosingInput:"closing"};Object.entries(map).forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.value=s[k]||""})}
 async function saveStory(){const b=document.getElementById("saveStoryButton"),st=document.getElementById("storySaveStatus");const map={storyEyebrowInput:"eyebrow",storyTitleInput:"title",storyIntroInput:"intro",sonuTitleInput:"sonuTitle",sonuBodyInput:"sonuBody",adeebTitleInput:"adeebTitle",adeebBodyInput:"adeebBody",storyClosingInput:"closing"};const next={...currentStory()};Object.entries(map).forEach(([id,k])=>next[k]=document.getElementById(id).value.trim());if(Object.values(map).some(k=>!next[k])){alert("Please complete all Our Story fields before saving.");return}b.disabled=true;b.textContent="SAVING...";st.textContent="Saving text and founder photos to shared catalogue…";st.className="upload-status loading";try{if(!window.LuneraCloud)throw Error("Cloud services are not ready. Refresh and try again.");await window.LuneraCloud.saveCatalogue({luneraStory:next});localStorage.setItem("luneraStory",JSON.stringify(next));st.textContent="OUR STORY AND BOTH FOUNDER PHOTO SETTINGS SAVED TO THE SHARED STORE.";st.className="upload-status success";showStatus()}catch(e){st.textContent=e.message||"Could not save the story.";st.className="upload-status error";alert(st.textContent)}finally{b.disabled=false;b.textContent="SAVE OUR STORY"}}
@@ -1084,7 +1084,7 @@ async function addProduct(){
   const images=[];for(const file of selectedNewImageFiles)images.push(await uploadImage(file,status));
   const colorVariants=[];for(const color of colors){const file=selectedNewColorFiles[color];colorVariants.push({name:color,image:file?await uploadImage(file,status):""});}
   const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now();
-  const mainColorImage=(colorVariants.find(v=>v.image)||{}).image||images[0];const orderedImages=mainColorImage?[mainColorImage,...images.filter(url=>url!==mainColorImage)]:images;products.push({id,name,price,originalPrice:originalPrice?parseManagePrice(originalPrice):0,createdAt:Date.now(),category,sizes:sizes,colorVariants,image:mainColorImage,images:orderedImages,description:description||"Refined LUNÉRA design created around comfort and timeless elegance."});
+  const mainColorImage=(colorVariants.find(v=>v.image)||{}).image||images[0];const orderedImages=mainColorImage?[mainColorImage,...images.filter(url=>url!==mainColorImage)]:images;products.push({id,name,price,originalPrice:originalPrice?parseManagePrice(originalPrice):0,createdAt:Date.now(),category,sizes:sizes,colorVariants,image:mainColorImage,images:orderedImages,description:description||"Refined MEA design created around comfort and timeless elegance."});
   try{await saveData();}catch(saveError){products.pop();throw saveError;}clearProductForm();render();showStatus();alert("Product and all photos added successfully.");
  }catch(error){status.textContent=error.message||"Image upload failed.";status.className="upload-status error";alert(error.message||"Product was not added.");}
  finally{button.disabled=false;button.textContent="ADD PRODUCT TO CATALOGUE";}
@@ -1296,7 +1296,7 @@ async function saveAll(){
 /* RESET */
 
 async function resetAll(){
- if(!confirm("Reset all LUNÉRA catalogue changes?"))return;
+ if(!confirm("Reset all MEA catalogue changes?"))return;
  const resetProducts=JSON.parse(JSON.stringify(defaults));
  const resetCategories=["Bras","Panties","Lingerie Sets","Nightwear","Essentials"];
  const resetCovers={};
