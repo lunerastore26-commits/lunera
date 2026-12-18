@@ -2297,5 +2297,21 @@ html body>header.mea-editorial-header.mea-at-top .bag-count{background:transpare
 <script id="mea-top-navigation-all-white-v1-script">
 (()=>{const h=document.querySelector('body>header.mea-editorial-header');if(!h)return;let raf=false;const update=()=>{h.classList.toggle('mea-at-top',(window.scrollY||document.documentElement.scrollTop||0)<=10);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('pageshow',update)})();
 </script>
+<style id="mea-about-section-navbar-white-v1">
+html body>header.mea-editorial-header.mea-about-active,
+html body>header.mea-editorial-header.mea-about-active .logo,
+html body>header.mea-editorial-header.mea-about-active .logo *,
+html body>header.mea-editorial-header.mea-about-active nav a,
+html body>header.mea-editorial-header.mea-about-active nav button,
+html body>header.mea-editorial-header.mea-about-active .bag-count{color:#fff!important}
+html body>header.mea-editorial-header.mea-about-active .logo .mea-submark{color:rgba(255,255,255,.82)!important}
+html body>header.mea-editorial-header.mea-about-active nav a:after,
+html body>header.mea-editorial-header.mea-about-active nav button:after{background:#fff!important}
+html body>header.mea-editorial-header.mea-about-active .bag{border-color:rgba(255,255,255,.8)!important}
+html body>header.mea-editorial-header.mea-about-active .bag-count{background:transparent!important;border:1px solid #fff!important}
+</style>
+<script id="mea-about-section-navbar-white-v1-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.querySelector('section#about.intro');if(!h||!s)return;let raf=false;const update=()=>{const edge=h.getBoundingClientRect().bottom+24,r=s.getBoundingClientRect(),active=r.top<=edge&&r.bottom>edge;h.classList.toggle('mea-about-active',active);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window)new ResizeObserver(tick).observe(s)})();
+</script>
 </body>
 </html>
