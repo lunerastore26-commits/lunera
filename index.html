@@ -2631,3 +2631,19 @@ html body>header.mea-editorial-header.mea-nav-lower-white .bag-count{
  color:#fff!important;background:transparent!important;border:1px solid #fff!important;
 }
 </style>
+<style id="mea-nav-white-force-v3-style">
+html body>header.mea-editorial-header.mea-nav-lower-white nav a:after,
+html body>header.mea-editorial-header.mea-nav-lower-white nav button:after{background:#fff!important}
+html body>header.mea-editorial-header.mea-nav-lower-white svg{stroke:#fff!important}
+html body>header.mea-editorial-header.mea-nav-lower-white .bag-count{color:#fff!important;background:transparent!important;border:1px solid #fff!important}
+</style>
+<script id="mea-nav-white-force-v3">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),start=document.getElementById('meaElevated');if(!h||!start)return;
+let queued=false;
+const paint=()=>{const edge=h.getBoundingClientRect().bottom+24;const white=start.getBoundingClientRect().top<=edge;h.classList.toggle('mea-nav-lower-white',white);
+if(white){h.style.setProperty('color','#fff','important');h.querySelectorAll('*').forEach(el=>{el.style.setProperty('color','#fff','important');if(el.tagName==='SVG'||el.tagName==='svg'){el.style.setProperty('stroke','#fff','important')}});const count=h.querySelector('.bag-count');if(count){count.style.setProperty('color','#fff','important');count.style.setProperty('background','transparent','important');count.style.setProperty('border','1px solid #fff','important')}}
+queued=false};
+const tick=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
+paint();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});addEventListener('pageshow',tick);if('ResizeObserver'in window){const ro=new ResizeObserver(tick);ro.observe(start);ro.observe(h)}
+})();
+</script>
