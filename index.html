@@ -2244,16 +2244,29 @@ const tick=()=>{if(!raf){raf=true;requestAnimationFrame(update)}};update();addEv
 </script>
 
 
-<style id="mea-collection-black-white-nav-v1">
-#collection.collection{background:#050505!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
-#collection.collection .section-heading,
-#collection.collection .section-title,
-#collection.collection .editorial-overlay,
-#collection.collection .editorial-overlay *,
-#collection.collection .feature-overlay,
-#collection.collection .feature-overlay *,
-#collection.collection .editorial-title,
-#collection.collection .editorial-description{color:#fff!important}
+
+<style id="mea-collection-black-white-nav-v2">
+html body #collection.collection{background:#050505!important;color:#fff!important;border-top-color:rgba(255,255,255,.16)!important}
+html body #collection.collection .section-heading,
+html body #collection.collection .section-title,
+html body #collection.collection .editorial-overlay,
+html body #collection.collection .editorial-overlay *,
+html body #collection.collection .feature-overlay,
+html body #collection.collection .feature-overlay *,
+html body #collection.collection .editorial-title,
+html body #collection.collection .editorial-description{color:#fff!important}
+html body>header.mea-editorial-header.mea-collection-active,
+html body>header.mea-editorial-header.mea-collection-active.mea-nav-scrolled{background:#050505!important;background-color:#050505!important;color:#fff!important;border-bottom-color:rgba(255,255,255,.2)!important;box-shadow:0 0 0 20px rgba(5,5,5,.18),0 8px 28px rgba(0,0,0,.2)!important}
+html body>header.mea-editorial-header.mea-collection-active .logo,
+html body>header.mea-editorial-header.mea-collection-active .logo *,
+html body>header.mea-editorial-header.mea-collection-active nav a,
+html body>header.mea-editorial-header.mea-collection-active nav button,
+html body>header.mea-editorial-header.mea-collection-active .bag-count{color:#fff!important}
+html body>header.mea-editorial-header.mea-collection-active .logo .mea-submark{color:rgba(255,255,255,.76)!important}
+html body>header.mea-editorial-header.mea-collection-active .bag-count{background:#fff!important;color:#050505!important}
 </style>
+<script id="mea-collection-black-white-nav-v2-script">
+(()=>{const h=document.querySelector('body>header.mea-editorial-header'),s=document.getElementById('collection');if(!h||!s)return;let raf=false;const sync=()=>{const edge=h.getBoundingClientRect().bottom+24,r=s.getBoundingClientRect(),active=r.top<=edge&&r.bottom>edge;h.classList.toggle('mea-collection-active',active);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(sync)}};sync();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true});if('ResizeObserver'in window){new ResizeObserver(tick).observe(s)}})();
+</script>
 </body>
 </html>
