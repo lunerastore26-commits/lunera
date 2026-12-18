@@ -191,6 +191,21 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 </style>
 <link rel="icon" type="image/png" href="lunera-logo.png?v=9">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
+<style id="mea-wordmark-font-lock">
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@500&display=block');
+html{font-synthesis:none}
+.logo .mea-wordmark,.brand .mea-wordmark,.footer-brand .mea-wordmark{
+ font-family:"Bodoni Moda",Georgia,serif!important;font-optical-sizing:auto!important;
+ font-size:1em!important;font-style:normal!important;font-weight:500!important;
+ letter-spacing:.12em!important;line-height:1!important;font-synthesis:none!important;
+}
+.logo .mea-submark,.brand .mea-submark,.footer-brand .mea-submark{
+ font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;
+ font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important;
+}
+@media(max-width:560px){.logo .mea-wordmark{font-size:1em!important}.logo .mea-submark{font-size:7px!important}}
+</style>
 </head>
 
 <body>
@@ -252,9 +267,9 @@ small,.eyebrow,.footer-heading,.footer-links a,.footer-bottom,label,button,nav a
 <label>Small heading</label><input id="storyEyebrowInput">
 <label>Main headline</label><input id="storyTitleInput">
 <label>Introduction</label><textarea id="storyIntroInput"></textarea>
-<label>Sonu Qureshi — heading</label><input id="sonuTitleInput">
-<label>Sonu Qureshi — story</label><textarea id="sonuBodyInput" style="min-height:150px"></textarea>
-<div class="upload-box small-upload"><strong>SONU QURESHI — FOUNDER PHOTO</strong><p class="intro" style="margin:8px 0 14px">Choose how the founder photo should be displayed.</p><label for="sonuStoryPhotoMode">PHOTO SIZE / CROP</label><select id="sonuStoryPhotoMode"><option value="original">Original Size — No Crop</option><option value="portrait">Portrait — 4:5</option><option value="custom">Custom Crop — Adjust Freely</option></select><img id="sonuStoryPhotoPreview" class="upload-preview" alt="Sonu Qureshi photo preview"><input id="sonuStoryPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="selectStoryPortrait('sonu',event)"><label for="sonuStoryPhotoFile" class="choose-image">EDIT / CHANGE PHOTO</label><div id="sonuStoryPhotoStatus" class="upload-status"></div></div>
+<label>Moshim Qureshi — heading</label><input id="sonuTitleInput">
+<label>Moshim Qureshi — story</label><textarea id="sonuBodyInput" style="min-height:150px"></textarea>
+<div class="upload-box small-upload"><strong>MOSHIM QURESHI — FOUNDER PHOTO</strong><p class="intro" style="margin:8px 0 14px">Choose how the founder photo should be displayed.</p><label for="sonuStoryPhotoMode">PHOTO SIZE / CROP</label><select id="sonuStoryPhotoMode"><option value="original">Original Size — No Crop</option><option value="portrait">Portrait — 4:5</option><option value="custom">Custom Crop — Adjust Freely</option></select><img id="sonuStoryPhotoPreview" class="upload-preview" alt="Moshim Qureshi photo preview"><input id="sonuStoryPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="selectStoryPortrait('sonu',event)"><label for="sonuStoryPhotoFile" class="choose-image">EDIT / CHANGE PHOTO</label><div id="sonuStoryPhotoStatus" class="upload-status"></div></div>
 <label>Your name — heading</label><input id="adeebTitleInput">
 <label>Your story</label><textarea id="adeebBodyInput" style="min-height:150px"></textarea>
 <div class="upload-box small-upload"><strong>ADEEB QURESHI — FOUNDER PHOTO</strong><p class="intro" style="margin:8px 0 14px">Choose how the founder photo should be displayed.</p><label for="adeebStoryPhotoMode">PHOTO SIZE / CROP</label><select id="adeebStoryPhotoMode"><option value="original">Original Size — No Crop</option><option value="portrait">Portrait — 4:5</option><option value="custom">Custom Crop — Adjust Freely</option></select><img id="adeebStoryPhotoPreview" class="upload-preview" alt="Adeeb Qureshi photo preview"><input id="adeebStoryPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="selectStoryPortrait('adeeb',event)"><label for="adeebStoryPhotoFile" class="choose-image">EDIT / CHANGE PHOTO</label><div id="adeebStoryPhotoStatus" class="upload-status"></div></div>
@@ -544,7 +559,7 @@ async function resetAdminPassword(){
 
 
 
-const defaultLuneraStory={"eyebrow":"THE PEOPLE BEHIND LUNÉRA","title":"Built on experience. Driven by a new vision.","intro":"LUNÉRA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.","sonuTitle":"Experience that shapes every layer.","sonuBody":"With 30 years of experience in manufacturing bras, panties and lingerie, Sonu Qureshi understands the craft behind intimate apparel—from product construction to the details that matter in everyday wear. That experience became the foundation for a new idea: to take that knowledge beyond manufacturing and build a brand of our own.","adeebTitle":"A new perspective. A shared ambition.","adeebBody":"As a new entrepreneur, Adeeb Qureshi brings fresh ideas, curiosity and the drive to grow LUNÉRA into a distinctive brand. Working alongside Sonu, he is focused on shaping the brand’s identity, reaching customers and building its future—one thoughtful step at a time.","closing":"Different journeys, one shared belief: create intimate essentials with care, confidence and timeless refinement."};
+const defaultLuneraStory={"eyebrow":"THE PEOPLE BEHIND LUNÉRA","title":"Built on experience. Driven by a new vision.","intro":"LUNÉRA brings together deep knowledge of intimate-apparel manufacturing and a fresh ambition to build a thoughtful, enduring brand.","sonuTitle":"Experience that shapes every layer.","sonuBody":"With 30 years of experience in manufacturing bras, panties and lingerie, Moshim Qureshi understands the craft behind intimate apparel—from product construction to the details that matter in everyday wear. That experience became the foundation for a new idea: to take that knowledge beyond manufacturing and build a brand of our own.","adeebTitle":"A new perspective. A shared ambition.","adeebBody":"As a new entrepreneur, Adeeb Qureshi brings fresh ideas, curiosity and the drive to grow LUNÉRA into a distinctive brand. Working alongside Moshim, he is focused on shaping the brand’s identity, reaching customers and building its future—one thoughtful step at a time.","closing":"Different journeys, one shared belief: create intimate essentials with care, confidence and timeless refinement."};
 function currentStory(){try{const v=JSON.parse(localStorage.getItem("luneraStory")||"null");return v&&typeof v==="object"?{...defaultLuneraStory,...v}:{...defaultLuneraStory}}catch(_){return {...defaultLuneraStory}}}
 function fillStoryFields(){const s=currentStory();["sonu","adeeb"].forEach(k=>{const p=document.getElementById(k+"StoryPhotoPreview");if(p&&s[k+"Photo"]){p.src=s[k+"Photo"];p.style.display="block"}});const map={storyEyebrowInput:"eyebrow",storyTitleInput:"title",storyIntroInput:"intro",sonuTitleInput:"sonuTitle",sonuBodyInput:"sonuBody",adeebTitleInput:"adeebTitle",adeebBodyInput:"adeebBody",storyClosingInput:"closing"};Object.entries(map).forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.value=s[k]||""})}
 async function saveStory(){const b=document.getElementById("saveStoryButton"),st=document.getElementById("storySaveStatus");const map={storyEyebrowInput:"eyebrow",storyTitleInput:"title",storyIntroInput:"intro",sonuTitleInput:"sonuTitle",sonuBodyInput:"sonuBody",adeebTitleInput:"adeebTitle",adeebBodyInput:"adeebBody",storyClosingInput:"closing"};const next={...currentStory()};Object.entries(map).forEach(([id,k])=>next[k]=document.getElementById(id).value.trim());if(Object.values(map).some(k=>!next[k])){alert("Please complete all Our Story fields before saving.");return}b.disabled=true;b.textContent="SAVING...";st.textContent="Saving text and founder photos to shared catalogue…";st.className="upload-status loading";try{if(!window.LuneraCloud)throw Error("Cloud services are not ready. Refresh and try again.");await window.LuneraCloud.saveCatalogue({luneraStory:next});localStorage.setItem("luneraStory",JSON.stringify(next));st.textContent="OUR STORY AND BOTH FOUNDER PHOTO SETTINGS SAVED TO THE SHARED STORE.";st.className="upload-status success";showStatus()}catch(e){st.textContent=e.message||"Could not save the story.";st.className="upload-status error";alert(st.textContent)}finally{b.disabled=false;b.textContent="SAVE OUR STORY"}}
