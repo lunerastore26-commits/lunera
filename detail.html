@@ -483,5 +483,69 @@ renderFooter();updateBagCount();startPage();
 })();
 </script>
 
+
+<script id="mea-editorial-navigation">
+(()=>{
+ const header=document.querySelector('header'); if(!header)return;
+ const nav=header.querySelector('nav');
+ const logo=header.querySelector('.logo');
+ if(!nav||!logo||header.querySelector('.mea-nav-left'))return;
+ const left=document.createElement('div');left.className='mea-nav-left';
+ const right=document.createElement('div');right.className='mea-nav-right';
+ const links=[...nav.querySelectorAll('a, .collection-menu')];
+ const find=(re)=>links.find(el=>re.test((el.textContent||'')+' '+(el.getAttribute?.('href')||'')));
+ const collection=find(/collection/i);
+ let contact=find(/contact/i);
+ let about=find(/about/i);
+ let profile=find(/profile|account/i);
+ let bag=find(/bag|cart/i);
+ if(!contact){contact=document.createElement('a');contact.href='index.html#contact';contact.textContent='Contact';}
+ if(!about){about=document.createElement('a');about.href='index.html#about';about.textContent='About';}
+ if(collection)left.append(collection);
+ left.append(contact);
+ const makeIcon=(el,type,label)=>{
+   if(!el)return;
+   const count=el.querySelector('.bag-count');
+   el.classList.add('mea-icon-link');el.setAttribute('aria-label',label);el.setAttribute('title',label);
+   el.innerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c.5-3.5 3.1-5.5 7-5.5s6.5 2 7 5.5\"/></svg>"; // replaced below per icon type
+   el.innerHTML= type==='profile'?"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c.5-3.5 3.1-5.5 7-5.5s6.5 2 7 5.5\"/></svg>":type==='about'?"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5m0-8h.01\"/></svg>":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 8h14l-1 12H6L5 8Z\"/><path d=\"M9 9V6a3 3 0 0 1 6 0v3\"/></svg>";
+   if(count)el.append(count);
+ };
+ makeIcon(profile,'profile','Profile');
+ makeIcon(about,'about','About');
+ makeIcon(bag,'bag','Bag');
+ if(profile)right.append(profile);
+ if(about)right.append(about);
+ if(bag)right.append(bag);
+ const manage=nav.querySelector('#manageLink');const toggle=nav.querySelector('#customerViewToggle');
+ nav.replaceChildren(left,right);
+ if(manage)nav.append(manage);
+ if(toggle)nav.append(toggle);
+ header.classList.add('mea-editorial-header');
+ header.insertBefore(logo,nav);
+})();
+</script>
+<style id="mea-editorial-navigation-style">
+header.mea-editorial-header{position:sticky!important;top:0!important;z-index:1000!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;min-height:76px!important;padding:0 clamp(18px,4vw,64px)!important;gap:20px!important;background:rgba(243,240,233,.94)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;border-bottom:1px solid rgba(25,23,21,.10)!important}
+header.mea-editorial-header>.logo{position:static!important;grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;margin:0!important;white-space:nowrap!important;text-align:center!important}
+header.mea-editorial-header>nav{grid-column:1/-1!important;grid-row:1!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;margin:0!important;padding:0!important}
+.mea-nav-left,.mea-nav-right{display:flex!important;align-items:center!important;gap:clamp(18px,2.7vw,42px)!important}
+.mea-nav-left{justify-self:start!important}.mea-nav-right{justify-self:end!important}
+.mea-nav-left>a,.mea-nav-left .collection-menu>button{font-family:Montserrat,Arial,sans-serif!important;font-size:9px!important;letter-spacing:1.6px!important;text-transform:uppercase!important;color:#191715!important;text-decoration:none!important;background:none!important;border:0!important;padding:10px 0!important;white-space:nowrap!important}
+.mea-nav-right .mea-icon-link{position:relative!important;width:32px!important;height:32px!important;min-width:32px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:5px!important;color:#191715!important;text-decoration:none!important}
+.mea-nav-right .mea-icon-link svg{width:19px!important;height:19px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.45!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.mea-nav-right .bag-count{position:absolute!important;right:-5px!important;top:-3px!important;min-width:15px!important;height:15px!important;padding:0 3px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:8px!important;line-height:1!important;background:#713943!important;color:#fff!important}
+header.mea-editorial-header #manageLink,header.mea-editorial-header #customerViewToggle{position:absolute!important;right:12px!important;top:100%!important}
+@media(max-width:700px){
+header.mea-editorial-header{min-height:66px!important;padding:0 14px!important;gap:8px!important}
+.mea-nav-left,.mea-nav-right{gap:13px!important}
+.mea-nav-left>a,.mea-nav-left .collection-menu>button{font-size:7px!important;letter-spacing:1px!important}
+header.mea-editorial-header>.logo .mea-wordmark{font-size:25px!important;letter-spacing:3px!important}
+header.mea-editorial-header>.logo .mea-submark{font-size:6px!important;letter-spacing:2px!important}
+.mea-nav-right .mea-icon-link{width:28px!important;height:28px!important;min-width:28px!important}
+.mea-nav-right .mea-icon-link svg{width:18px!important;height:18px!important}
+}
+@media(max-width:380px){.mea-nav-left,.mea-nav-right{gap:9px!important}.mea-nav-left>a,.mea-nav-left .collection-menu>button{font-size:6.5px!important;letter-spacing:.7px!important}}
+</style>
 </body>
 </html>
