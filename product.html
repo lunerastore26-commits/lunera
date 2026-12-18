@@ -11,25 +11,25 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#f7f4ef;color:#151212;font-family:"Montserrat",sans-serif}
+body{background:#ffffff;color:#151212;font-family:"Montserrat",sans-serif}
 a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
-button:focus-visible,a:focus-visible{outline:2px solid #17352b;outline-offset:4px}
-header{min-height:86px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(21,18,18,.12);background:#f7f4ef;position:sticky;top:0;z-index:50}
+button:focus-visible,a:focus-visible{outline:2px solid #111111;outline-offset:4px}
+header{min-height:86px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(21,18,18,.12);background:#ffffff;position:sticky;top:0;z-index:50}
 .logo{font-family:"Bodoni Moda",serif;font-size:31px;letter-spacing:5px;font-weight:500}
 nav{display:flex;align-items:center;gap:32px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
 nav a{transition:.25s ease}nav a:hover{opacity:.55}
 .bag{display:flex;align-items:center;gap:8px}
-.bag-count{min-width:20px;height:20px;border-radius:50%;background:#17352b;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:0}
+.bag-count{min-width:20px;height:20px;border-radius:50%;background:#111111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:0}
 .page{max-width:1380px;margin:auto;padding:70px 6% 100px}
 .back{display:inline-block;margin-bottom:40px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #151212;padding-bottom:5px}
 .collection-heading{margin:0 0 35px}
-.eyebrow,.category{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#17352b;margin-bottom:14px}
+.eyebrow,.category{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#111111;margin-bottom:14px}
 .collection-title{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(42px,5vw,68px);line-height:1.05;margin-bottom:14px}
 .collection-description{font-family:"Cormorant Garamond",serif;font-size:21px;color:#49443f}
 .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
 .filter-btn{border:1px solid rgba(21,18,18,.3);background:transparent;padding:12px 17px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
-.filter-btn:hover,.filter-btn.active{background:#17352b;border-color:#17352b;color:#fff}
+.filter-btn:hover,.filter-btn.active{background:#111111;border-color:#111111;color:#fff}
 .collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 22px}
 .product-card{min-width:0}
 .card-image-link{display:block;background:#eee9e1;overflow:hidden;aspect-ratio:4/5;margin-bottom:17px}
@@ -39,15 +39,15 @@ nav a{transition:.25s ease}nav a:hover{opacity:.55}
 .product-gallery-main .product-image{width:100%;height:100%;max-height:850px;object-fit:contain;display:block}
 .product-gallery-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .product-gallery-thumb{width:clamp(64px,14%,104px);aspect-ratio:4/5;padding:0;border:1px solid rgba(21,18,18,.22);background:#eee9e1;cursor:pointer;overflow:hidden}
-.product-gallery-thumb.active{border:2px solid #17352b}
+.product-gallery-thumb.active{border:2px solid #111111}
 .product-gallery-thumb img{width:100%;height:100%;object-fit:contain;display:block}
 
 .product-card:hover .card-image{transform:scale(1.035)}
-.card-category{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#17352b;margin-bottom:9px}
+.card-category{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#111111;margin-bottom:9px}
 .card-name{font-family:"Bodoni Moda",serif;font-size:25px;font-weight:400;line-height:1.2;margin-bottom:9px}
-.card-price{font-family:"Cormorant Garamond",serif;font-size:23px;margin-bottom:14px}.price-sale{display:inline-flex;align-items:baseline;gap:9px;flex-wrap:wrap}.price-current{font:inherit;color:#17352b}.price-old{font:16px "Cormorant Garamond",serif;color:#817970;text-decoration:line-through}.discount-tag{font:9px "Montserrat",sans-serif;letter-spacing:1px;color:#17352b;background:#e9eee9;padding:5px 7px}.new-badge{position:absolute;top:13px;left:13px;z-index:2;background:#17352b;color:#fff;padding:7px 10px;font:9px "Montserrat",sans-serif;letter-spacing:2px}.card-image-link{position:relative;display:block}.product-new-badge{display:inline-block;margin:0 0 12px;background:#17352b;color:#fff;padding:7px 10px;font:9px "Montserrat",sans-serif;letter-spacing:2px}
+.card-price{font-family:"Cormorant Garamond",serif;font-size:23px;margin-bottom:14px}.price-sale{display:inline-flex;align-items:baseline;gap:9px;flex-wrap:wrap}.price-current{font:inherit;color:#111111}.price-old{font:16px "Cormorant Garamond",serif;color:#817970;text-decoration:line-through}.discount-tag{font:9px "Montserrat",sans-serif;letter-spacing:1px;color:#111111;background:#f3f3f1;padding:5px 7px}.new-badge{position:absolute;top:13px;left:13px;z-index:2;background:#111111;color:#fff;padding:7px 10px;font:9px "Montserrat",sans-serif;letter-spacing:2px}.card-image-link{position:relative;display:block}.product-new-badge{display:inline-block;margin:0 0 12px;background:#111111;color:#fff;padding:7px 10px;font:9px "Montserrat",sans-serif;letter-spacing:2px}
 .card-actions{display:flex;gap:9px}
-.card-btn{flex:1;min-height:43px;padding:10px;border:1px solid #17352b;background:#17352b;color:white;font-size:9px;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer}
+.card-btn{flex:1;min-height:43px;padding:10px;border:1px solid #111111;background:#111111;color:white;font-size:9px;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer}
 .card-btn.secondary{background:transparent;color:#151212;border-color:rgba(21,18,18,.3)}
 .card-btn:hover{opacity:.85}
 .product-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:start}
@@ -59,38 +59,38 @@ nav a{transition:.25s ease}nav a:hover{opacity:.55}
 .description{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.55;color:#403b37;margin-bottom:38px}
 .option-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
 .sizes{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
-.color-options{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}.color-choice{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:7px 12px;border:1px solid rgba(21,18,18,.25);background:transparent;cursor:pointer;font:10px Montserrat,sans-serif;letter-spacing:.5px}.color-choice.active{border:1px solid #17352b;box-shadow:inset 0 0 0 1px #17352b}.color-dot{width:19px;height:19px;min-width:19px;min-height:19px;border-radius:50%;border:1px solid rgba(21,18,18,.38);display:inline-block;flex:0 0 19px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);opacity:1;visibility:visible}
+.color-options{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}.color-choice{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:7px 12px;border:1px solid rgba(21,18,18,.25);background:transparent;cursor:pointer;font:10px Montserrat,sans-serif;letter-spacing:.5px}.color-choice.active{border:1px solid #111111;box-shadow:inset 0 0 0 1px #111111}.color-dot{width:19px;height:19px;min-width:19px;min-height:19px;border-radius:50%;border:1px solid rgba(21,18,18,.38);display:inline-block;flex:0 0 19px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);opacity:1;visibility:visible}
 .size-btn{min-width:48px;min-height:43px;padding:0 14px;background:transparent;border:1px solid rgba(21,18,18,.3);cursor:pointer;font-size:11px;transition:.2s}
-.size-btn:hover,.size-btn.active{background:#17352b;border-color:#17352b;color:white}
+.size-btn:hover,.size-btn.active{background:#111111;border-color:#111111;color:white}
 .quantity-row{display:flex;align-items:center;gap:18px;margin-bottom:30px}
 .quantity{display:flex;align-items:center;border:1px solid rgba(21,18,18,.25)}
 .quantity button{width:42px;height:42px;border:0;background:transparent;cursor:pointer;font-size:18px}
 .quantity span{width:42px;text-align:center;font-size:12px}
 .add-btn,.buy-btn{width:100%;min-height:56px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.25s ease}
-.add-btn{border:1px solid #17352b;background:#17352b;color:white;margin-bottom:12px}
+.add-btn{border:1px solid #111111;background:#111111;color:white;margin-bottom:12px}
 .add-btn:hover{background:#10271f}
 .buy-btn{border:1px solid #151212;background:transparent;color:#151212}
 .buy-btn:hover{background:#151212;color:white}
-.notice{min-height:22px;margin-top:15px;font-size:11px;letter-spacing:.5px;color:#17352b}
+.notice{min-height:22px;margin-top:15px;font-size:11px;letter-spacing:.5px;color:#111111}
 .product-details{margin-top:90px;padding-top:45px;border-top:1px solid rgba(21,18,18,.14);display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .detail-title{font-family:"Bodoni Moda",serif;font-size:30px;margin-bottom:18px;font-weight:400}
 .detail-text{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.6;color:#49443f}
 .info-list{list-style:none;border-top:1px solid rgba(21,18,18,.12)}
 .info-list li{padding:15px 0;border-bottom:1px solid rgba(21,18,18,.12);display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:1px}
 .info-list span:last-child{color:#6d6862;text-align:right}
-footer{background:#151212;color:#f7f4ef;padding:70px 6% 35px}
+footer{background:#151212;color:#ffffff;padding:70px 6% 35px}
 .footer-grid{max-width:1380px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px}
 .footer-brand{font-family:"Bodoni Moda",serif;font-size:32px;letter-spacing:5px;margin-bottom:15px}
 .footer-tagline{font-family:"Cormorant Garamond",serif;font-size:19px;color:#cfc8bf}
 .footer-heading{font-size:10px;letter-spacing:2px;margin-bottom:20px;color:#cfc8bf}
 .footer-links{display:flex;flex-direction:column;gap:11px}
-.footer-links a{font-size:11px;color:#f7f4ef;transition:.2s}.footer-links a:hover{opacity:.55}
+.footer-links a{font-size:11px;color:#ffffff;transition:.2s}.footer-links a:hover{opacity:.55}
 .footer-bottom{max-width:1380px;margin:60px auto 0;padding-top:22px;border-top:1px solid rgba(247,244,239,.16);display:flex;justify-content:space-between;gap:20px;font-size:9px;letter-spacing:1.5px;color:#aaa39b}
 .developer-link{color:#aaa39b}
 .not-found{text-align:center;padding:120px 20px}
 .not-found h1{font-family:"Bodoni Moda",serif;font-size:55px;font-weight:400;margin-bottom:20px}
 .not-found p{font-family:"Cormorant Garamond",serif;font-size:21px;margin-bottom:30px}
-.not-found a{display:inline-block;background:#17352b;color:white;padding:16px 25px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.not-found a{display:inline-block;background:#111111;color:white;padding:16px 25px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
 .empty-state{text-align:center;padding:60px 15px;grid-column:1/-1}
 .empty-state h2{font-family:"Bodoni Moda",serif;font-size:34px;font-weight:400;margin-bottom:12px}
 .empty-state p{font-family:"Cormorant Garamond",serif;font-size:19px;color:#49443f}
@@ -98,15 +98,15 @@ footer{background:#151212;color:#f7f4ef;padding:70px 6% 35px}
 @media(max-width:600px){header{flex-direction:column;align-items:flex-start;min-height:76px;padding:16px 5%}.logo{font-size:28px}nav{width:100%;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:9px}.page{padding:42px 5% 70px}.product-gallery-main{max-height:560px}.product-name{font-size:45px}.description{font-size:19px}.footer-grid{grid-template-columns:1fr;gap:35px}.footer-bottom{flex-direction:column}.collection-grid{grid-template-columns:1fr 1fr;gap:26px 12px}.card-name{font-size:20px}.card-price{font-size:20px}.card-actions{flex-direction:column}.card-btn{width:100%}.filter-btn{padding:10px 12px;font-size:9px}.collection-title{font-size:43px}}
 
 /* LUNÉRA footer — typography matched to the site's existing brand fonts */
-footer{background:#151212;color:#f7f4ef;padding:76px 6% 32px;font-family:"Montserrat",Arial,sans-serif}
+footer{background:#151212;color:#ffffff;padding:76px 6% 32px;font-family:"Montserrat",Arial,sans-serif}
 .footer-grid{width:100%;max-width:1380px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;column-gap:54px;row-gap:38px}
 .footer-brand-block{min-width:0}
-.footer-brand{display:inline-block;color:#f7f4ef;text-decoration:none;font-family:"Bodoni Moda",Georgia,serif;font-size:32px;font-weight:400;letter-spacing:5px;line-height:1.25;margin-bottom:13px}
+.footer-brand{display:inline-block;color:#ffffff;text-decoration:none;font-family:"Bodoni Moda",Georgia,serif;font-size:32px;font-weight:400;letter-spacing:5px;line-height:1.25;margin-bottom:13px}
 .footer-tagline{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.45;color:#cfc8bf;margin:0}
 .footer-column{min-width:0}
 .footer-heading{font-family:"Montserrat",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:2.4px;line-height:1.4;color:#cfc8bf;margin:5px 0 21px;text-transform:uppercase}
 .footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
-.footer-links a{font-family:"Montserrat",Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:.15px;color:#f7f4ef;text-decoration:none;transition:color .2s ease,opacity .2s ease}
+.footer-links a{font-family:"Montserrat",Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:.15px;color:#ffffff;text-decoration:none;transition:color .2s ease,opacity .2s ease}
 .footer-links a:hover{color:#c7b99f;opacity:1}
 .footer-bottom{width:100%;max-width:1380px;margin:62px auto 0;padding-top:22px;border-top:1px solid rgba(247,244,239,.17);display:flex;justify-content:space-between;gap:18px;font-family:"Montserrat",Arial,sans-serif;font-size:9px;font-weight:400;line-height:1.6;letter-spacing:1.5px;color:#aaa39b}
 @media(max-width:900px){.footer-grid{grid-template-columns:1.2fr 1fr;column-gap:36px;row-gap:38px}.footer-bottom{margin-top:44px}}
@@ -236,16 +236,16 @@ header{
 header .logo,header .brand,header .back,header>a{color:#151212!important}
 header nav a,header nav button,header nav span{color:#151212!important}
 header .bag{border-color:rgba(21,18,18,.35)!important;color:#151212!important}
-header .bag-count{background:#17352b!important;color:#fff!important}
+header .bag-count{background:#111111!important;color:#fff!important}
 header.mea-nav-scrolled{
-  top:8px!important;background:rgba(21,18,18,.97)!important;color:#f7f4ef!important;
+  top:8px!important;background:rgba(21,18,18,.97)!important;color:#ffffff!important;
   border-color:rgba(247,244,239,.16)!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
 }
 header.mea-nav-scrolled .logo,header.mea-nav-scrolled .brand,header.mea-nav-scrolled .back,
 header.mea-nav-scrolled>a,header.mea-nav-scrolled nav a,header.mea-nav-scrolled nav button,
-header.mea-nav-scrolled nav span{color:#f7f4ef!important}
-header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#f7f4ef!important}
-header.mea-nav-scrolled .bag-count{background:#f7f4ef!important;color:#151212!important}
+header.mea-nav-scrolled nav span{color:#ffffff!important}
+header.mea-nav-scrolled .bag{border-color:rgba(247,244,239,.65)!important;color:#ffffff!important}
+header.mea-nav-scrolled .bag-count{background:#ffffff!important;color:#151212!important}
 body#top header{background:rgba(21,18,18,.20)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important}
 body#top header .logo,body#top header nav a,body#top header nav button,body#top header nav span{color:#fff!important}
 body#top header .bag{border-color:rgba(255,255,255,.75)!important;color:#fff!important}
@@ -342,6 +342,15 @@ header nav a,header nav button{font-size:10px!important;letter-spacing:1.4px!imp
 @media(prefers-reduced-motion:reduce){header{transition:none!important}}
 </style>
 <script id="mea-fullbleed-nav-script-v2">(()=>{const h=document.querySelector("body>header");if(!h)return;const update=()=>h.classList.toggle("mea-nav-scrolled",window.scrollY>64);update();window.addEventListener("scroll",update,{passive:true});})();</script>
+
+<style id="mea-monochrome-editorial-theme">
+/* Monochrome Editorial Luxury — no green accents */
+:root{--mea-paper:#fff;--mea-porcelain:#f3f3f1;--mea-ink:#111;--mea-silver:#b8b8b5}
+html,body{background-color:var(--mea-paper)}
+button,.button,.btn,.add-btn,.card-btn,.save,.filter-btn.active,.size-btn.active{background-color:var(--mea-ink);border-color:var(--mea-ink);color:#fff}
+button:hover,.button:hover,.btn:hover,.add-btn:hover,.card-btn:hover,.save:hover{background-color:#333;border-color:#333;color:#fff}
+a:focus-visible,button:focus-visible{outline-color:var(--mea-ink)}
+</style>
 </head>
 <body>
 <header>
@@ -406,7 +415,7 @@ function parsePrice(value){
  return Number.isFinite(parsed) && parsed>=0 ? parsed : 0;
 }
 const money = value => "₹" + parsePrice(value).toLocaleString("en-IN",{maximumFractionDigits:2});
-function getColorSwatch(name){const raw=String(name||"").trim(),key=raw.toLowerCase().replace(/[-_]+/g," ").replace(/\s+/g," ");const known={beige:"#d8c3a5",lavender:"#b7a4ce","baby pink":"#f3c5cf","floral lace pink":"#e8a9b7",pink:"#e8a9b7",black:"#171515",white:"#ffffff",ivory:"#f4efe4",cream:"#f7f4ef",brown:"#795548",red:"#e32636","dark red":"#8b0000","deep red":"#8b0000",burgundy:"#800020",wine:"#722f37",green:"#228b22","dark green":"#006400","light green":"#90c98b","mint green":"#a8d5ba",mint:"#b7dfd0",blue:"#2878b8","sky blue":"#87ceeb","dark blue":"#173a63","baby blue":"#a9d5ef",navy:"#273c59",grey:"#a7a7a7",gray:"#a7a7a7",maroon:"#702b3a",orange:"#ed8b23",yellow:"#f2d34f",purple:"#8652a3","hot pink":"#ed4b91","rose pink":"#d98291"};if(known[key])return known[key];const names=Object.keys(known).sort((a,b)=>b.length-a.length);const match=names.find(color=>key.includes(color));if(match)return known[match];if(window.CSS&&CSS.supports&&CSS.supports("color",raw))return raw;return "#ded8cf";}
+function getColorSwatch(name){const raw=String(name||"").trim(),key=raw.toLowerCase().replace(/[-_]+/g," ").replace(/\s+/g," ");const known={beige:"#d8c3a5",lavender:"#b7a4ce","baby pink":"#f3c5cf","floral lace pink":"#e8a9b7",pink:"#e8a9b7",black:"#171515",white:"#ffffff",ivory:"#f4efe4",cream:"#ffffff",brown:"#795548",red:"#e32636","dark red":"#8b0000","deep red":"#8b0000",burgundy:"#800020",wine:"#722f37",green:"#228b22","dark green":"#006400","light green":"#90c98b","mint green":"#a8d5ba",mint:"#b7dfd0",blue:"#2878b8","sky blue":"#87ceeb","dark blue":"#173a63","baby blue":"#a9d5ef",navy:"#273c59",grey:"#a7a7a7",gray:"#a7a7a7",maroon:"#702b3a",orange:"#ed8b23",yellow:"#f2d34f",purple:"#8652a3","hot pink":"#ed4b91","rose pink":"#d98291"};if(known[key])return known[key];const names=Object.keys(known).sort((a,b)=>b.length-a.length);const match=names.find(color=>key.includes(color));if(match)return known[match];if(window.CSS&&CSS.supports&&CSS.supports("color",raw))return raw;return "#ded8cf";}
 function escapeHTML(value){return String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
 function safeReadArray(key, fallback=[]){try{const parsed=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(parsed)?parsed:fallback;}catch(e){return fallback;}}
 function getProducts(){const saved=safeReadArray("luneraProducts",null);if(saved && saved.length){const valid=saved.filter(p=>p && p.id!==undefined && p.name).map(p=>({...p,price:parsePrice(p.price),originalPrice:parsePrice(p.originalPrice),sizes:Array.isArray(p.sizes)?p.sizes:String(p.sizes||"Standard").split(",").map(x=>x.trim()).filter(Boolean)}));if(valid.length)return valid;}return defaults.map(p=>({...p,sizes:[...p.sizes]}));}
