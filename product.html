@@ -411,7 +411,18 @@ button:hover,.btn:hover,.return:hover{background:var(--ea-accent)!important;bord
 .status,.status-pill{color:var(--ea-accent)!important;border-color:var(--ea-accent-line)!important}
 </style>\n<script>
 (()=>{document.documentElement.classList.add('ea-atelier');const ready=()=>document.body&&document.body.classList.add('ea-ready');if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();})();
-</script>\n</head>
+</script>\n
+<style id="mea-nav-gap-correction-v2">
+/* Remove the unnecessary blank strip below the floating navigation */
+body#top{padding-top:0!important}
+body#top>.hero{margin-top:0!important;height:100svh!important;min-height:560px!important}
+body:not(#top){padding-top:78px!important}
+@media(max-width:760px){
+ body#top>.hero{margin-top:0!important;height:100svh!important;min-height:520px!important}
+ body:not(#top){padding-top:70px!important}
+}
+</style>
+</head>
 <body>
 <header>
   <a href="index.html" class="logo" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a>
