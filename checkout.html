@@ -69,9 +69,17 @@
 
 </style>
 <link rel="icon" type="image/png" href="lunera-logo.png">
+
+<style id="mea-by-moshim-wordmark">
+.logo,.footer-brand,.brand{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;line-height:1!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important}
+.mea-wordmark{font-family:"Bodoni Moda",Georgia,serif!important;font-size:1em!important;font-weight:700!important;letter-spacing:.12em!important;line-height:1!important}
+.mea-submark{display:block!important;font-family:"Montserrat",Arial,sans-serif!important;font-size:8px!important;font-weight:500!important;letter-spacing:.22em!important;line-height:1.35!important;font-style:normal!important}
+.footer-brand .mea-wordmark{font-size:1em!important}.footer-brand .mea-submark{font-size:8px!important}
+@media(max-width:560px){.logo .mea-submark{font-size:7px!important;letter-spacing:.18em!important}}
+</style>
 </head>
 <body>
-<header><a href="index.html" class="logo">LUNÉRA</a><a href="cart.html" class="back">BACK TO BAG</a></header>
+<header><a href="index.html" class="logo" aria-label="MEA by Moshim home"><span class="mea-wordmark">MEA</span><small class="mea-submark">BY MOSHIM</small></a><a href="cart.html" class="back">BACK TO BAG</a></header>
 <main class="container"><h1>Checkout</h1>
 <div id="authRequired" style="display:none;padding:28px;background:#fffdfa;border:1px solid #e9e2d9;margin:20px 0"><h2>Sign in to continue</h2><p>Your LUNÉRA orders are saved privately to your account. Please sign in or create an account before checkout.</p><a class="return" href="customer-auth.html?return=checkout.html">SIGN IN / CREATE ACCOUNT</a></div><div id="checkoutContent" style="display:none"><div class="grid"><section><h2>Delivery Details</h2><div class="form-box"><form id="form">
 <input id="name" placeholder="Full Name" required autocomplete="name">
