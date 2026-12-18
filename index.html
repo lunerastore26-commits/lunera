@@ -1255,6 +1255,27 @@ a:focus-visible,button:focus-visible{outline-color:var(--mea-burgundy)}
 .mea-elevated-bottom a{border-color:var(--mea-burgundy)!important}
 .mea-elevated-bottom a:hover{color:#b76e79!important}
 </style>
+<style id="mea-collection-portrait-4x5-final-v1">
+/* MEA Collection covers: consistent 4:5 portrait frame on every screen */
+#collection.collection{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:26px!important}
+#collection .editorial-tile,
+#collection .feature{
+ display:block!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:4/5!important;
+ margin:0!important;position:relative!important;overflow:hidden!important;
+}
+#collection .editorial-tile img,
+#collection .feature img{
+ display:block!important;width:100%!important;height:100%!important;
+ min-height:0!important;object-fit:cover!important;object-position:center!important;
+}
+@media(max-width:760px){
+ #collection.collection{gap:18px!important}
+ #collection .editorial-tile,#collection .feature{
+  height:auto!important;min-height:0!important;aspect-ratio:4/5!important;
+ }
+}
+</style>
 </head>
 
 
