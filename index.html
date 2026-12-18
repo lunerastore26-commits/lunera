@@ -2521,5 +2521,90 @@ header.mea-elevated-tone .bag-count{background:#111!important;color:#fff!importa
 </style>
 
 <style id="mea-navbar-edge-to-edge-v1">body>header.mea-editorial-header{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border-left:0!important;border-right:0!important;border-radius:0!important}@media(max-width:700px){body>header.mea-editorial-header{width:100%!important;margin-left:0!important;margin-right:0!important}}</style>
+
+<style id="mea-navbar-scroll-colour-animation-final">
+/* One final colour system: dark at page top, light after scrolling. */
+body>header.mea-editorial-header{
+  background:rgba(12,12,12,.96)!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.18)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.16)!important;
+  transition:background-color .65s cubic-bezier(.22,.61,.36,1),color .65s cubic-bezier(.22,.61,.36,1),border-color .65s ease,box-shadow .65s ease,backdrop-filter .65s ease!important;
+}
+body>header.mea-editorial-header .logo,
+body>header.mea-editorial-header .logo *,
+body>header.mea-editorial-header .mea-nav-left>a,
+body>header.mea-editorial-header .mea-nav-left .collection-menu>button,
+body>header.mea-editorial-header .mea-nav-right .mea-icon-link,
+body>header.mea-editorial-header .mea-nav-right svg,
+body>header.mea-editorial-header .mea-nav-right svg *{
+  color:#fff!important;stroke:#fff!important;
+  transition:color .65s ease,stroke .65s ease,background-color .65s ease,border-color .65s ease!important;
+}
+body>header.mea-editorial-header .bag-count{
+  background:#fff!important;color:#111!important;border:1px solid rgba(255,255,255,.65)!important;
+  transition:background-color .65s ease,color .65s ease!important;
+}
+/* Scrolled state: soft white glass with dark navigation. */
+body>header.mea-editorial-header.mea-nav-scrolled{
+  background:rgba(255,255,255,.97)!important;color:#111!important;
+  border-color:rgba(0,0,0,.12)!important;box-shadow:0 9px 30px rgba(0,0,0,.10)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;
+}
+body>header.mea-editorial-header.mea-nav-scrolled .logo,
+body>header.mea-editorial-header.mea-nav-scrolled .logo *,
+body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-left>a,
+body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-left .collection-menu>button,
+body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-right .mea-icon-link,
+body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-right svg,
+body>header.mea-editorial-header.mea-nav-scrolled .mea-nav-right svg *{
+  color:#111!important;stroke:#111!important;
+}
+body>header.mea-editorial-header.mea-nav-scrolled .bag-count{
+  background:#111!important;color:#fff!important;border-color:#111!important;
+}
+/* The black Essential section has its own white navigation treatment. */
+body>header.mea-editorial-header.mea-elevated-tone{
+  background:rgba(255,255,255,.98)!important;color:#080808!important;
+  border-color:rgba(0,0,0,.13)!important;box-shadow:0 8px 28px rgba(0,0,0,.10)!important;
+}
+body>header.mea-editorial-header.mea-elevated-tone .logo,
+body>header.mea-editorial-header.mea-elevated-tone .logo *,
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-left>a,
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-left .collection-menu>button,
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-right .mea-icon-link,
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-right svg,
+body>header.mea-editorial-header.mea-elevated-tone .mea-nav-right svg *{
+  color:#080808!important;stroke:#080808!important;
+}
+body>header.mea-editorial-header.mea-elevated-tone .bag-count{
+  background:#111!important;color:#fff!important;border-color:#111!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body>header.mea-editorial-header,body>header.mea-editorial-header *{transition:none!important}
+}
+</style>
+<script id="mea-navbar-scroll-colour-animation-final-script">
+(()=>{
+ const header=document.querySelector('body>header.mea-editorial-header');
+ if(!header)return;
+ const section=document.getElementById('meaElevated');
+ let queued=false;
+ const update=()=>{
+   const y=window.scrollY||document.documentElement.scrollTop||0;
+   header.classList.toggle('mea-nav-scrolled',y>48);
+   if(section){
+     const r=section.getBoundingClientRect();
+     const edge=header.getBoundingClientRect().bottom;
+     header.classList.toggle('mea-elevated-tone',r.top<=edge&&r.bottom>edge);
+   }
+   queued=false;
+ };
+ const onScroll=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+ update();
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll,{passive:true});
+})();
+</script>
 </body>
 </html>
