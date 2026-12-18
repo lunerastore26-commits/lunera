@@ -1305,6 +1305,13 @@ html body #collection.collection>.editorial-tile,html body #collection.collectio
 html body #collection.collection>.editorial-tile>img,html body #collection.collection>.feature>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center!important}
 @media(max-width:760px){html body #collection.collection{row-gap:18px!important}}
 </style>
+<style id="mea-collection-square-covers-v4">
+html body #collection.collection{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;grid-auto-rows:auto!important;align-items:stretch!important;justify-items:stretch!important;row-gap:26px!important;column-gap:0!important}
+html body #collection.collection>.section-heading{grid-column:1!important;width:100%!important;margin:0 0 8px!important}
+html body #collection.collection>.editorial-tile,html body #collection.collection>.feature{grid-column:1!important;grid-row:auto!important;display:block!important;position:relative!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;margin:0!important;overflow:hidden!important}
+html body #collection.collection>.editorial-tile>img,html body #collection.collection>.feature>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center!important}
+@media(max-width:760px){html body #collection.collection{row-gap:18px!important}}
+</style>
 </head>
 
 
@@ -1416,10 +1423,6 @@ Thoughtfully designed silhouettes balancing support, comfort and timeless refine
 
 <div class="tile-buttons">
 
-<a href="product.html?category=Bras" class="tile-button">
-Explore Product
-</a>
-
 <a href="product.html?category=Bras" class="tile-button buy">
 Buy Now
 </a>
@@ -1456,10 +1459,6 @@ Refined everyday essentials designed for comfort, ease and a seamless wardrobe.
 </div>
 
 <div class="tile-buttons">
-
-<a href="product.html?category=Panties" class="tile-button">
-Explore Product
-</a>
 
 <a href="product.html?category=Panties" class="tile-button buy">
 Buy Now
@@ -1498,10 +1497,6 @@ Coordinated pieces created to bring together a polished and considered wardrobe.
 </div>
 
 <div class="tile-buttons">
-
-<a href="product.html?category=Lingerie%20Sets" class="tile-button">
-Explore Product
-</a>
 
 <a href="product.html?category=Lingerie%20Sets" class="tile-button buy">
 Buy Now
@@ -1717,7 +1712,7 @@ document.getElementById("footerCategories");
 
 if(dropdown){
 
-dropdown.innerHTML = categories.map(category => `
+dropdown.innerHTML = categories.filter(category => String(category).trim().toLowerCase() !== "other").map(category => `
 
 <a href="product.html?category=${encodeURIComponent(category)}">
 ${escapeHTML(category)}
@@ -1730,7 +1725,7 @@ ${escapeHTML(category)}
 
 if(footer){
 
-footer.innerHTML = categories.map(category => `
+footer.innerHTML = categories.filter(category => String(category).trim().toLowerCase() !== "other").map(category => `
 
 <a href="product.html?category=${encodeURIComponent(category)}">
 ${escapeHTML(category)}
