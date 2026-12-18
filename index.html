@@ -2239,6 +2239,54 @@ header.mea-editorial-header.mea-elevated-tone .mea-nav-right .bag-count{
  window.addEventListener('resize',requestUpdate,{passive:true});
 })();
 </script>
+
+<style id="mea-elevated-nav-real-markup-fix">
+header.mea-elevated-tone{
+ background:rgba(255,255,255,.96)!important;
+ color:#000!important;
+ border-bottom:1px solid rgba(0,0,0,.12)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.08)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+ backdrop-filter:blur(22px) saturate(145%)!important;
+}
+header.mea-elevated-tone .logo,
+header.mea-elevated-tone .logo *,
+header.mea-elevated-tone nav,
+header.mea-elevated-tone nav a,
+header.mea-elevated-tone nav button,
+header.mea-elevated-tone nav svg,
+header.mea-elevated-tone nav svg *,
+header.mea-elevated-tone .bag,
+header.mea-elevated-tone .bag-count{
+ color:#000!important;
+ stroke:#000!important;
+}
+header.mea-elevated-tone .bag-count{
+ background:#800020!important;color:#fff!important;stroke:none!important;
+}
+header.mea-elevated-tone nav a,
+header.mea-elevated-tone nav button,
+header.mea-elevated-tone .logo,
+header.mea-elevated-tone .logo *{transition:color .35s ease,background-color .35s ease!important}
+</style>
+<script id="mea-elevated-nav-real-markup-fix-script">
+(()=>{
+ const header=document.querySelector('body > header')||document.querySelector('header');
+ const section=document.getElementById('meaElevated');
+ if(!header||!section)return;
+ let ticking=false;
+ const update=()=>{
+   const rect=section.getBoundingClientRect();
+   const edge=header.getBoundingClientRect().bottom;
+   header.classList.toggle('mea-elevated-tone',rect.top<=edge&&rect.bottom>edge);
+   ticking=false;
+ };
+ const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+ update();
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll,{passive:true});
+})();
+</script>
 </body>
 </html>
 
