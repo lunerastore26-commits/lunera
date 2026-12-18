@@ -341,8 +341,11 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 <h1>Management</h1>
 <p class="intro">Manage the visual identity, categories and product catalogue of MEA without editing the website code.</p>
 <div id="adminConnectionStatus" class="admin-connection">WAITING FOR SECURE ADMIN SIGN-IN</div>
+<nav class="manage-section-nav" aria-label="Management sections">
+<a href="#home-page">Home Page</a><a href="#our-story">Our Story</a><a href="#categories">Categories</a><a href="#collection-covers">Collection Covers</a><a href="#add-catalogue">Add Catalogue</a><a href="#recent-orders">Orders</a><a href="#product-catalogue">Product Catalogue</a>
+</nav>
 
-<section class="section">
+<section class="section" id="home-page">
 <div class="section-title">Home Page</div>
 
 <div class="hero-settings">
@@ -364,7 +367,7 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 </section>
 
 
-<section class="section" id="ourStoryEditor">
+<section class="section" id="our-story">
 <div class="section-title">Our Story</div>
 <p class="intro" style="margin:0 0 24px">Edit the founders’ story shown on the homepage. Changes are saved to the shared store catalogue.</p>
 <div class="add-box">
@@ -382,7 +385,7 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 <div id="storySaveStatus" class="upload-status"></div>
 </div></section>
 
-<section class="section">
+<section class="section" id="categories">
 <div class="section-title">Categories</div>
 
 <div class="add-box">
@@ -397,7 +400,7 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 <div class="category-manager" id="categories"></div>
 </section>
 
-<section class="section">
+<section class="section" id="collection-covers">
 <div class="section-title">Collection Cover Images</div>
 <p class="intro">Set homepage cover images for all five collections. Every upload opens the 1005:563 editor to match the homepage covers. Product galleries support multiple 4:5 photos; use MAKE MAIN to choose the first photo customers see.</p>
 <div id="categoryCoverManager" class="products"></div>
@@ -405,7 +408,7 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 <div id="categoryCoverStatus" class="upload-status"></div>
 </section>
 
-<section class="section">
+<section class="section" id="add-catalogue">
 <div class="section-title">Add Catalogue</div>
 
 <div class="add-box">
@@ -452,9 +455,9 @@ footer .mea-legal-line{display:block!important;text-align:center!important;color
 </div>
 </section>
 
-<section class="section"><div class="section-title">Recent Orders</div><p class="intro" style="margin:0 0 20px">Orders saved in the shared store database appear here. Email notification is attempted separately.</p><div id="cloudOrders" class="empty">Sign in to load orders.</div><div class="actions"><button class="secondary" onclick="loadCloudOrders()">REFRESH ORDERS</button></div></section>
+<section class="section" id="recent-orders"><div class="section-title">Recent Orders</div><p class="intro" style="margin:0 0 20px">Orders saved in the shared store database appear here. Email notification is attempted separately.</p><div id="cloudOrders" class="empty">Sign in to load orders.</div><div class="actions"><button class="secondary" onclick="loadCloudOrders()">REFRESH ORDERS</button></div></section>
 
-<section class="section">
+<section class="section" id="product-catalogue">
 <div class="section-title">Product Catalogue</div>
 <label for="manageCategoryFilter">SHOW PRODUCTS FROM CATEGORY</label>
 <select id="manageCategoryFilter" onchange="render()"><option value="__all__">All Products</option></select>
@@ -1543,6 +1546,19 @@ footer *{color:#F2EDE4}
 @media(prefers-reduced-motion:reduce){body>header,body>header *{transition:none!important}}
 </style>
 <script id="mea-locked-editorial-nav-v3">(()=>{const h=document.querySelector('body>header');if(!h)return;let raf=false;const sync=()=>{h.classList.toggle('mea-nav-scrolled',(window.scrollY||document.documentElement.scrollTop||0)>55);raf=false};const tick=()=>{if(!raf){raf=true;requestAnimationFrame(sync)}};sync();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick,{passive:true})})();</script>
+<style id="mea-manage-dashboard-sections-v2">
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body>header{position:sticky!important;top:0!important;z-index:500!important;min-height:76px!important;padding:12px clamp(16px,5vw,72px)!important;background:#111!important;color:#fff!important;box-shadow:0 5px 24px #0001!important}
+body>header .logo{color:#fff!important}
+body>header .back{color:#fff!important;border-color:#ffffff55!important}
+.page{width:min(92%,1440px)!important;margin:48px auto 90px!important}
+.manage-section-nav{position:sticky;top:76px;z-index:400;display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;padding:13px 14px;margin:24px 0 12px;background:rgba(242,237,228,.97);border:1px solid #ded6ca;box-shadow:0 7px 22px rgba(30,23,18,.06);scrollbar-width:thin}
+.manage-section-nav a{flex:0 0 auto;padding:10px 13px;color:#29211e;text-decoration:none;font:500 9px Montserrat,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;border:1px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.manage-section-nav a:hover,.manage-section-nav a:focus-visible{background:#29211e;color:#f2ede4;border-color:#29211e;outline:none}
+.section{scroll-margin-top:116px;margin-top:46px;padding:30px 0 0;border-top:1px solid #d8d1c7}
+.section-title{font-size:clamp(28px,3vw,38px)!important;margin-bottom:24px}
+@media(max-width:700px){body>header{min-height:64px!important;padding:10px 4%!important}.logo-text{font-size:22px!important;letter-spacing:5px!important}.page{margin:32px auto 65px!important}.manage-section-nav{top:64px;margin:16px 0 8px;padding:9px}.manage-section-nav a{font-size:8px;padding:9px 10px}.section{margin-top:34px;padding-top:24px}.section-title{font-size:29px!important}}
+</style>
 </body>
 </html>
 <style id="mea-footer-final-jet-black-v2">html body footer#contact,html body>footer,html body .site-footer,html body footer.footer,html body footer.foot{background:#000!important;background-color:#000!important;color:#f2ede4!important;border:0!important;border-radius:0!important;box-shadow:none!important}html body footer#contact *,html body>footer *,html body .site-footer *,html body footer.footer *,html body footer.foot *{color:#f2ede4!important}html body footer#contact a:hover,html body>footer a:hover{color:#b76e79!important}html body footer#contact .footer-grid,html body footer#contact .footer-column,html body footer#contact .footer-brand-block,html body footer#contact .footer-bottom,html body footer#contact .mea-body-slogan{background:transparent!important}</style>
